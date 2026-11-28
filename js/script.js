@@ -155,30 +155,40 @@ function renderFeaturedWork() {
 
     /* HOVER SELECTION */
 
-    card.addEventListener("mouseenter", () => {
+    let hoverTimer = null;
 
-      // Edge navigation takes priority while
-      // the pointer is inside an edge zone.
+    card.addEventListener("mouseenter", () => {
 
       if (galleryEdgeHover !== null) return;
 
-      // Do not repeat an existing selection.
+      clearTimeout(hoverTimer);
 
-      if (
-        hasFeaturedSelection &&
-        activeFeatured === index
-      ) {
-        return;
-      }
+      hoverTimer = setTimeout(() => {
 
-      // Selection only begins after hovering
-      // over a project card.
+        hoverTimer = null;
 
-      hasFeaturedSelection = true;
+        if (galleryEdgeHover !== null) return;
 
-      activeFeatured = index;
+        if (
+          hasFeaturedSelection &&
+          activeFeatured === index
+        ) {
+          return;
+        }
 
-      updateGallery();
+        hasFeaturedSelection = true;
+        activeFeatured = index;
+
+        updateGallery();
+
+      }, 150);
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
 
     });
 
@@ -326,10 +336,10 @@ function updateGallery() {
   // This preserves the cinematic VIRTÙ
   // landing and image handoff.
 
-  const offset = hasFeaturedSelection
+  const offset =
+  hasFeaturedSelection && activeFeatured >= 3
     ? Math.min(desiredOffset, maximumOffset)
     : 0;
-
 
   galleryTrack.style.transform =
     `translate3d(${-offset}px, 0, 0)`;
@@ -419,6 +429,8 @@ if (nextProject) {
 
 }
 
+let edgeHoverTimer = null;
+
 
 /* ==========================================================
    FEATURED WORK — DESKTOP EDGE NAVIGATION
@@ -477,27 +489,29 @@ if (galleryViewport) {
       galleryEdgeHover = nextEdge;
 
 
-      /* LEFT EDGE */
+      clearTimeout(edgeHoverTimer);
+      edgeHoverTimer = null;
 
-      if (nextEdge === "left") {
+      if (nextEdge === null) return;
 
-        activeFeatured = 0;
+      edgeHoverTimer = setTimeout(() => {
+
+        edgeHoverTimer = null;
+
+        if (galleryEdgeHover !== nextEdge) return;
+
+        const nextIndex =
+          nextEdge === "left"
+            ? 0
+            : featuredProjects.length - 1;
+
+        if (activeFeatured === nextIndex) return;
+
+        activeFeatured = nextIndex;
 
         updateGallery();
 
-      }
-
-
-      /* RIGHT EDGE */
-
-      else if (nextEdge === "right") {
-
-        activeFeatured =
-          featuredProjects.length - 1;
-
-        updateGallery();
-
-      }
+      }, 180);
 
     }
   );
@@ -508,6 +522,9 @@ if (galleryViewport) {
   galleryViewport.addEventListener(
     "pointerleave",
     () => {
+
+      clearTimeout(edgeHoverTimer);
+      edgeHoverTimer = null;
 
       galleryEdgeHover = null;
 
