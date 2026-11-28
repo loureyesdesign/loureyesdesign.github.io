@@ -1,4 +1,3 @@
-
 /* ==========================================================
    LOU REYES — OFFICIAL PORTFOLIO
    CINEMATIC SCROLL ENGINE
@@ -76,9 +75,22 @@ const nextProject = $("nextProject");
 let activeFeatured = 0;
 let lastNotifiedFeatured = -1;
 
+let galleryEdgeHover = null;
+
+// No card is selected automatically when the
+// cinematic scroll animation reaches 100%.
+
+let hasFeaturedSelection = false;
+
+
 function projectNumber(number) {
   return String(number).padStart(2, "0");
 }
+
+
+/* ==========================================================
+   RENDER FEATURED PROJECTS
+========================================================== */
 
 function renderFeaturedWork() {
 
@@ -89,13 +101,14 @@ function renderFeaturedWork() {
   featuredProjects.forEach((project, index) => {
 
     const card = document.createElement("article");
+
     card.className = "gallery-card";
 
-    if (index === activeFeatured) {
-      card.classList.add("selected");
-    }
+
+    /* PROJECT IMAGE */
 
     const imageWrapper = document.createElement("div");
+
     imageWrapper.className = "gallery-image";
 
     const image = document.createElement("img");
@@ -112,35 +125,84 @@ function renderFeaturedWork() {
 
     imageWrapper.appendChild(image);
 
+
+    /* PROJECT TITLE */
+
     const title = document.createElement("h3");
-    title.textContent = project.title || "Untitled Project";
+
+    title.textContent =
+      project.title || "Untitled Project";
+
+
+    /* PROJECT CATEGORY */
 
     const category = document.createElement("p");
-    category.className = "micro";
-    category.textContent = categoryName(project.category);
 
-    card.append(imageWrapper, title, category);
+    category.className = "micro";
+
+    category.textContent =
+      categoryName(project.category);
+
+
+    /* ASSEMBLE CARD */
+
+    card.append(
+      imageWrapper,
+      title,
+      category
+    );
+
+
+    /* HOVER SELECTION */
 
     card.addEventListener("mouseenter", () => {
 
-      if (activeFeatured === index) return;
+      // Edge navigation takes priority while
+      // the pointer is inside an edge zone.
+
+      if (galleryEdgeHover !== null) return;
+
+      // Do not repeat an existing selection.
+
+      if (
+        hasFeaturedSelection &&
+        activeFeatured === index
+      ) {
+        return;
+      }
+
+      // Selection only begins after hovering
+      // over a project card.
+
+      hasFeaturedSelection = true;
 
       activeFeatured = index;
+
       updateGallery();
 
     });
 
-    
+
+    /* OPEN PROJECT */
+
     card.addEventListener("click", () => {
 
       if (!project.id) return;
 
-      if (typeof window.openFeaturedProject === "function") {
-        window.openFeaturedProject(project, card);
+      if (
+        typeof window.openFeaturedProject === "function"
+      ) {
+
+        window.openFeaturedProject(
+          project,
+          card
+        );
+
         return;
+
       }
 
-      // Ordinary direct navigation remains a fallback
+      // Direct navigation remains the fallback
       // if the persistent controller is unavailable.
 
       window.location.href =
@@ -153,44 +215,68 @@ function renderFeaturedWork() {
 
   });
 
+
   galleryTrack.replaceChildren(fragment);
 
+
+  /* TOTAL PROJECT COUNT */
+
   if (galleryTotal) {
+
     galleryTotal.textContent =
       ` / ${projectNumber(featuredProjects.length)}`;
+
   }
+
 
   updateGallery();
 
 }
 
+
+/* ==========================================================
+   UPDATE FEATURED CAROUSEL
+========================================================== */
+
 function updateGallery() {
 
   if (!galleryTrack || !galleryViewport) return;
 
-  const cards = [...galleryTrack.querySelectorAll(
-    ".gallery-card"
-  )];
+  const cards = [
+    ...galleryTrack.querySelectorAll(".gallery-card")
+  ];
 
   if (!cards.length) return;
 
+
+  /* VALIDATE ACTIVE INDEX */
+
   activeFeatured = Math.max(
     0,
-    Math.min(activeFeatured, cards.length - 1)
+    Math.min(
+      activeFeatured,
+      cards.length - 1
+    )
   );
 
+
+  /* UPDATE SELECTED CARD */
+
   cards.forEach((card, index) => {
+
     card.classList.toggle(
       "selected",
+      hasFeaturedSelection &&
       index === activeFeatured
     );
+
   });
 
-  
+
   const activeCard = cards[activeFeatured];
 
-  // Only notify the transition controller when
-  // the selected project actually changes.
+
+  /* NOTIFY TRANSITION CONTROLLER */
 
   if (lastNotifiedFeatured !== activeFeatured) {
 
@@ -207,48 +293,96 @@ function updateGallery() {
   }
 
 
+  /* ========================================================
+     CAROUSEL POSITIONING
+  ======================================================== */
+
   const viewportWidth = galleryViewport.clientWidth;
-  const trackWidth = galleryTrack.scrollWidth;
+
+  // Keep the first and last posters away
+  // from the gallery's clipping boundaries.
+
+  const edgeClearance = 18;
+
+  const lastCard = cards[cards.length - 1];
+
+  const trackContentWidth =
+    lastCard.offsetLeft + lastCard.offsetWidth;
 
   const maximumOffset = Math.max(
     0,
-    trackWidth - viewportWidth
+    trackContentWidth -
+    viewportWidth +
+    edgeClearance
   );
 
-  const desiredOffset = activeCard.offsetLeft;
+  const desiredOffset =
+    activeCard.offsetLeft - edgeClearance;
 
-  const offset = Math.min(
-    desiredOffset,
-    maximumOffset
-  );
+
+  // Until a user selects a card, the track
+  // remains at its original position.
+  //
+  // This preserves the cinematic VIRTÙ
+  // landing and image handoff.
+
+  const offset = hasFeaturedSelection
+    ? Math.min(desiredOffset, maximumOffset)
+    : 0;
+
 
   galleryTrack.style.transform =
     `translate3d(${-offset}px, 0, 0)`;
 
+
+  /* CURRENT PROJECT NUMBER */
+
   if (galleryCurrent) {
+
     galleryCurrent.textContent =
       projectNumber(activeFeatured + 1);
+
   }
+
+
+  /* PREVIOUS BUTTON */
 
   if (prevProject) {
-    prevProject.disabled = activeFeatured === 0;
+
+    const disabled = activeFeatured === 0;
+
+    prevProject.disabled = disabled;
+
     prevProject.setAttribute(
       "aria-disabled",
-      String(activeFeatured === 0)
+      String(disabled)
     );
+
   }
 
+
+  /* NEXT BUTTON */
+
   if (nextProject) {
-    nextProject.disabled =
+
+    const disabled =
       activeFeatured === cards.length - 1;
+
+    nextProject.disabled = disabled;
 
     nextProject.setAttribute(
       "aria-disabled",
-      String(activeFeatured === cards.length - 1)
+      String(disabled)
     );
+
   }
 
 }
+
+
+/* ==========================================================
+   FEATURED WORK — ARROW NAVIGATION
+========================================================== */
 
 if (prevProject) {
 
@@ -259,11 +393,14 @@ if (prevProject) {
       activeFeatured - 1
     );
 
+    hasFeaturedSelection = true;
+
     updateGallery();
 
   });
 
 }
+
 
 if (nextProject) {
 
@@ -274,23 +411,131 @@ if (nextProject) {
       activeFeatured + 1
     );
 
+    hasFeaturedSelection = true;
+
     updateGallery();
 
   });
 
 }
 
+
 /* ==========================================================
-   MOBILE GALLERY SWIPE NAVIGATION
+   FEATURED WORK — DESKTOP EDGE NAVIGATION
+========================================================== */
+
+if (galleryViewport) {
+
+  galleryViewport.addEventListener(
+    "pointermove",
+    event => {
+
+      // Edge navigation is mouse-only.
+
+      if (event.pointerType !== "mouse") return;
+
+      // Edge navigation cannot make the
+      // first selection automatically.
+      //
+      // The user must hover over a card first.
+
+      if (!hasFeaturedSelection) return;
+
+
+      const rect =
+        galleryViewport.getBoundingClientRect();
+
+      const position =
+        event.clientX - rect.left;
+
+      const edgeWidth = Math.min(
+        140,
+        rect.width * 0.08
+      );
+
+
+      let nextEdge = null;
+
+      if (position <= edgeWidth) {
+
+        nextEdge = "left";
+
+      } else if (
+        position >= rect.width - edgeWidth
+      ) {
+
+        nextEdge = "right";
+
+      }
+
+
+      // Avoid repeatedly activating
+      // the same edge.
+
+      if (nextEdge === galleryEdgeHover) return;
+
+      galleryEdgeHover = nextEdge;
+
+
+      /* LEFT EDGE */
+
+      if (nextEdge === "left") {
+
+        activeFeatured = 0;
+
+        updateGallery();
+
+      }
+
+
+      /* RIGHT EDGE */
+
+      else if (nextEdge === "right") {
+
+        activeFeatured =
+          featuredProjects.length - 1;
+
+        updateGallery();
+
+      }
+
+    }
+  );
+
+
+  /* RESET EDGE STATE */
+
+  galleryViewport.addEventListener(
+    "pointerleave",
+    () => {
+
+      galleryEdgeHover = null;
+
+      hasFeaturedSelection = false;
+
+      updateGallery();
+
+    }
+  );
+
+}
+
+
+/* ==========================================================
+   FEATURED WORK — MOBILE SWIPE NAVIGATION
 ========================================================== */
 
 if (galleryViewport) {
 
   let touchStartX = 0;
   let touchStartY = 0;
+
   let swipeDetected = false;
 
   const SWIPE_THRESHOLD = 45;
+
+
+  /* TOUCH START */
 
   galleryViewport.addEventListener(
     "touchstart",
@@ -307,6 +552,9 @@ if (galleryViewport) {
     { passive: true }
   );
 
+
+  /* TOUCH END */
+
   galleryViewport.addEventListener(
     "touchend",
     event => {
@@ -316,18 +564,24 @@ if (galleryViewport) {
       }
 
       const deltaX =
-        event.changedTouches[0].clientX - touchStartX;
+        event.changedTouches[0].clientX -
+        touchStartX;
 
       const deltaY =
-        event.changedTouches[0].clientY - touchStartY;
+        event.changedTouches[0].clientY -
+        touchStartY;
+
 
       const horizontalSwipe =
         Math.abs(deltaX) > SWIPE_THRESHOLD &&
         Math.abs(deltaX) > Math.abs(deltaY) * 1.5;
 
+
       if (!horizontalSwipe) return;
 
+
       const direction = deltaX < 0 ? 1 : -1;
+
 
       const nextIndex = Math.max(
         0,
@@ -337,24 +591,37 @@ if (galleryViewport) {
         )
       );
 
+
       if (nextIndex === activeFeatured) return;
+
 
       swipeDetected = true;
 
+      hasFeaturedSelection = true;
+
       activeFeatured = nextIndex;
+
       updateGallery();
 
     },
     { passive: true }
   );
 
+
+  /* TOUCH CANCEL */
+
   galleryViewport.addEventListener(
     "touchcancel",
     () => {
+
       swipeDetected = false;
+
     },
     { passive: true }
   );
+
+
+  /* PREVENT ACCIDENTAL CARD OPENING AFTER SWIPE */
 
   galleryViewport.addEventListener(
     "click",
@@ -373,6 +640,7 @@ if (galleryViewport) {
 
 }
 
+
 /* ==========================================================
    04. IMAGE PREPARATION
 ========================================================== */
@@ -386,22 +654,29 @@ function prepareFeaturedImages() {
     document.querySelector(".living-image-landscape")
   ].filter(Boolean);
 
+
   const states = new WeakMap();
+
 
   images.forEach(image => {
 
     image.loading = "eager";
 
     states.set(image, {
+
       originalURL: new URL(
         image.currentSrc || image.src,
         document.baseURI
       ).href,
+
       recovering: false,
+
       lastAttempt: 0
+
     });
 
   });
+
 
   async function recoverImage(image) {
 
@@ -409,16 +684,22 @@ function prepareFeaturedImages() {
 
     if (!state || state.recovering) return;
 
-    if (!image.complete || image.naturalWidth > 0) {
+    if (
+      !image.complete ||
+      image.naturalWidth > 0
+    ) {
       return;
     }
+
 
     const now = Date.now();
 
     if (now - state.lastAttempt < 3000) return;
 
+
     state.recovering = true;
     state.lastAttempt = now;
+
 
     try {
 
@@ -429,6 +710,7 @@ function prepareFeaturedImages() {
         String(now)
       );
 
+
       const replacement = new Image();
 
       replacement.src = url.href;
@@ -438,6 +720,7 @@ function prepareFeaturedImages() {
       image.src = url.href;
 
       await image.decode();
+
 
       console.info(
         "[FEATURED] Recovered:",
@@ -460,31 +743,46 @@ function prepareFeaturedImages() {
 
   }
 
+
   function checkImages() {
 
     images.forEach(image => {
 
-      if (image.complete && !image.naturalWidth) {
+      if (
+        image.complete &&
+        !image.naturalWidth
+      ) {
+
         recoverImage(image);
+
       }
 
     });
 
   }
 
+
   images.forEach(image => {
 
-    image.addEventListener("error", checkImages);
+    image.addEventListener(
+      "error",
+      checkImages
+    );
+
 
     if (typeof image.decode === "function") {
+
       image.decode().catch(() => {
         checkImages();
       });
+
     }
 
   });
 
+
   let scheduled = false;
+
 
   function scheduleCheck() {
 
@@ -493,11 +791,15 @@ function prepareFeaturedImages() {
     scheduled = true;
 
     requestAnimationFrame(() => {
+
       scheduled = false;
+
       checkImages();
+
     });
 
   }
+
 
   window.addEventListener(
     "scroll",
@@ -505,13 +807,20 @@ function prepareFeaturedImages() {
     { passive: true }
   );
 
-  window.addEventListener("focus", scheduleCheck);
-  window.addEventListener("pageshow", scheduleCheck);
+  window.addEventListener(
+    "focus",
+    scheduleCheck
+  );
+
+  window.addEventListener(
+    "pageshow",
+    scheduleCheck
+  );
+
 
   checkImages();
 
 }
-
 
 
 /* ==========================================================
@@ -525,13 +834,18 @@ const darkThemeButton = $("darkTheme");
 
 const themeColorMeta = $("themeColor");
 
+
 function applyTheme(theme, save = false) {
 
-  const nextTheme = theme === "light"
-    ? "light"
-    : "dark";
+  const nextTheme =
+    theme === "light" ? "light" : "dark";
 
-  document.documentElement.dataset.theme = nextTheme;
+
+  document.documentElement.dataset.theme =
+    nextTheme;
+
+
+  /* LIGHT BUTTON */
 
   if (lightThemeButton) {
 
@@ -549,6 +863,9 @@ function applyTheme(theme, save = false) {
 
   }
 
+
+  /* DARK BUTTON */
+
   if (darkThemeButton) {
 
     const selected = nextTheme === "dark";
@@ -565,6 +882,9 @@ function applyTheme(theme, save = false) {
 
   }
 
+
+  /* THEME COLOR */
+
   if (themeColorMeta) {
 
     themeColorMeta.setAttribute(
@@ -576,38 +896,64 @@ function applyTheme(theme, save = false) {
 
   }
 
+
+  /* SAVE THEME */
+
   if (save) {
 
     try {
+
       localStorage.setItem(
         THEME_STORAGE_KEY,
         nextTheme
       );
+
     } catch (error) {
+
       // Theme switching works without storage.
+
     }
 
   }
 
 }
 
+
+/* APPLY INITIAL THEME */
+
 applyTheme(
   document.documentElement.dataset.theme
 );
 
+
+/* LIGHT THEME */
+
 if (lightThemeButton) {
 
-  lightThemeButton.addEventListener("click", () => {
-    applyTheme("light", true);
-  });
+  lightThemeButton.addEventListener(
+    "click",
+    () => {
+
+      applyTheme("light", true);
+
+    }
+  );
 
 }
 
+
+/* DARK THEME */
+
 if (darkThemeButton) {
 
-  darkThemeButton.addEventListener("click", () => {
-    applyTheme("dark", true);
-  });
+  darkThemeButton.addEventListener(
+    "click",
+    () => {
+
+      applyTheme("dark", true);
+
+    }
+  );
 
 }
 
@@ -622,11 +968,13 @@ const menuLabel = $("menuLabel");
 
 let menuOpen = false;
 
+
 function setMenuOpen(open) {
 
   if (!menuButton || !menuScreen) return;
 
   menuOpen = Boolean(open);
+
 
   menuButton.classList.toggle(
     "active",
@@ -637,6 +985,7 @@ function setMenuOpen(open) {
     "open",
     menuOpen
   );
+
 
   menuButton.setAttribute(
     "aria-expanded",
@@ -650,6 +999,7 @@ function setMenuOpen(open) {
       : "Open navigation"
   );
 
+
   menuScreen.setAttribute(
     "aria-hidden",
     String(!menuOpen)
@@ -657,15 +1007,20 @@ function setMenuOpen(open) {
 
   menuScreen.inert = !menuOpen;
 
+
   if (menuLabel) {
+
     menuLabel.textContent =
       menuOpen ? "CLOSE" : "MENU";
+
   }
+
 
   document.body.classList.toggle(
     "locked",
     menuOpen
   );
+
 
   if (menuOpen) {
     menuButton.focus();
@@ -673,34 +1028,62 @@ function setMenuOpen(open) {
 
 }
 
+
+/* MENU BUTTON */
+
 if (menuButton) {
 
-  menuButton.addEventListener("click", () => {
-    setMenuOpen(!menuOpen);
-  });
+  menuButton.addEventListener(
+    "click",
+    () => {
+
+      setMenuOpen(!menuOpen);
+
+    }
+  );
 
 }
+
+
+/* MENU LINKS */
 
 if (menuScreen) {
 
   menuScreen.querySelectorAll("a").forEach(link => {
 
-    link.addEventListener("click", () => {
-      setMenuOpen(false);
-    });
+    link.addEventListener(
+      "click",
+      () => {
+
+        setMenuOpen(false);
+
+      }
+    );
 
   });
 
 }
 
-document.addEventListener("keydown", event => {
 
-  if (event.key === "Escape" && menuOpen) {
-    setMenuOpen(false);
-    menuButton?.focus();
+/* ESCAPE TO CLOSE */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Escape" &&
+      menuOpen
+    ) {
+
+      setMenuOpen(false);
+
+      menuButton?.focus();
+
+    }
+
   }
-
-});
+);
 
 
 /* ==========================================================
@@ -722,6 +1105,7 @@ function initializeLivingTransition() {
   const featuredSection = document.querySelector(
     ".living-featured"
   );
+
 
   if (
     !section ||
@@ -810,7 +1194,8 @@ function initializeLivingTransition() {
     firstImage.src =
       landscapeImage.getAttribute("src");
 
-    firstImage.alt = "VIRTÙ editorial artwork";
+    firstImage.alt =
+      "VIRTÙ editorial artwork";
 
     firstImage.style.objectPosition =
       "100% center";
@@ -821,13 +1206,6 @@ function initializeLivingTransition() {
   /* --------------------------------------------------------
      ANIMATION SETTINGS
   -------------------------------------------------------- */
-
-  /*
-     160 ms matches our successful dry run.
-
-     Change only this number if we later want
-     slightly tighter or softer motion.
-  */
 
   const SMOOTHING_MS = 160;
 
@@ -859,9 +1237,11 @@ function initializeLivingTransition() {
     viewportWidth = sticky.clientWidth;
     viewportHeight = sticky.clientHeight;
 
+
     sectionStart =
       section.getBoundingClientRect().top +
       window.scrollY;
+
 
     const holdDistance =
       parseFloat(
@@ -870,12 +1250,16 @@ function initializeLivingTransition() {
         )
       ) || 0;
 
+
     animationDistance = Math.max(
       1,
       section.offsetHeight -
       window.innerHeight -
       window.innerHeight * holdDistance / 100
     );
+
+
+    /* MOBILE OPENING */
 
     if (viewportWidth <= 700) {
 
@@ -886,7 +1270,12 @@ function initializeLivingTransition() {
         h: viewportHeight * .48
       };
 
-    } else {
+    }
+
+
+    /* DESKTOP OPENING */
+
+    else {
 
       opening = {
         x: viewportWidth * .405,
@@ -897,26 +1286,34 @@ function initializeLivingTransition() {
 
     }
 
+
+    /* FIRST FEATURED CARD */
+
     const target = galleryTrack.querySelector(
       ".gallery-card:first-child .gallery-image"
     );
 
+
     if (target) {
 
-      const stickyRect = sticky.getBoundingClientRect();
+      const stickyRect =
+        sticky.getBoundingClientRect();
 
       /*
-         Use the first card's layout position rather
-         than its transformed screen position.
+         Use the first card's layout position
+         rather than its transformed screen
+         position.
 
-         This keeps the VIRTÙ landing stable even
-         after carousel navigation.
+         This keeps the VIRTÙ landing stable
+         even after carousel navigation.
       */
 
       const viewportRect =
         galleryViewport.getBoundingClientRect();
 
+
       landing = {
+
         x:
           viewportRect.left -
           stickyRect.left +
@@ -928,7 +1325,9 @@ function initializeLivingTransition() {
           target.offsetTop,
 
         w: target.offsetWidth,
+
         h: target.offsetHeight
+
       };
 
     } else {
@@ -962,6 +1361,7 @@ function initializeLivingTransition() {
 
     if (!opening || !landing) return;
 
+
     if (
       Math.abs(progress - lastProgress) < .00001
     ) {
@@ -971,9 +1371,12 @@ function initializeLivingTransition() {
     lastProgress = progress;
 
 
-    /* OPENING TYPOGRAPHY */
+    /* ======================================================
+       OPENING TYPOGRAPHY
+    ====================================================== */
 
     const depart = phase(progress, .04, .28);
+
 
     if (leftName) {
 
@@ -984,6 +1387,7 @@ function initializeLivingTransition() {
 
     }
 
+
     if (rightName) {
 
       rightName.style.transform =
@@ -993,28 +1397,49 @@ function initializeLivingTransition() {
 
     }
 
+
     if (monogram) {
+
       monogram.style.opacity = 1 - depart;
+
     }
 
-    const detailsExit = phase(progress, .04, .22);
+
+    const detailsExit =
+      phase(progress, .04, .22);
+
 
     if (description) {
-      description.style.opacity = 1 - detailsExit;
+
+      description.style.opacity =
+        1 - detailsExit;
+
     }
+
 
     if (edition) {
-      edition.style.opacity = 1 - detailsExit;
+
+      edition.style.opacity =
+        1 - detailsExit;
+
     }
+
 
     if (side) {
-      side.style.opacity = 1 - detailsExit;
+
+      side.style.opacity =
+        1 - detailsExit;
+
     }
 
 
-    /* VIRTÙ — FULLSCREEN EXPANSION */
+    /* ======================================================
+       VIRTÙ — FULLSCREEN EXPANSION
+    ====================================================== */
 
-    const expand = phase(progress, .12, .43);
+    const expand =
+      phase(progress, .12, .43);
+
 
     let rect = {
 
@@ -1045,17 +1470,25 @@ function initializeLivingTransition() {
     };
 
 
-    /* INTRODUCTION */
+    /* ======================================================
+       INTRODUCTION
+    ====================================================== */
 
-    const introEnter = phase(progress, .35, .44);
-    const introExit = phase(progress, .54, .63);
+    const introEnter =
+      phase(progress, .35, .44);
+
+    const introExit =
+      phase(progress, .54, .63);
+
 
     const introOpacity =
       introEnter * (1 - introExit);
 
+
     if (introduction) {
 
-      introduction.style.opacity = introOpacity;
+      introduction.style.opacity =
+        introOpacity;
 
       introduction.style.transform =
         `translate(-50%, ${-45 + (1 - introEnter) * 6}%)`;
@@ -1063,9 +1496,13 @@ function initializeLivingTransition() {
     }
 
 
-    /* VIRTÙ — RIGHT-TO-LEFT LANDING */
+    /* ======================================================
+       VIRTÙ — RIGHT-TO-LEFT LANDING
+    ====================================================== */
 
-    const settle = phase(progress, .60, .91);
+    const settle =
+      phase(progress, .60, .91);
+
 
     rect = {
 
@@ -1095,16 +1532,27 @@ function initializeLivingTransition() {
 
     };
 
-    movingImage.style.left = `${rect.x}px`;
-    movingImage.style.top = `${rect.y}px`;
 
-    movingImage.style.width = `${rect.w}px`;
-    movingImage.style.height = `${rect.h}px`;
+    movingImage.style.left =
+      `${rect.x}px`;
+
+    movingImage.style.top =
+      `${rect.y}px`;
+
+    movingImage.style.width =
+      `${rect.w}px`;
+
+    movingImage.style.height =
+      `${rect.h}px`;
 
 
-    /* VIRTÙ IMAGE PAN */
+    /* ======================================================
+       VIRTÙ IMAGE PAN
+    ====================================================== */
 
-    const coverPan = phase(progress, .60, .91);
+    const coverPan =
+      phase(progress, .60, .91);
+
 
     if (landscapeImage) {
 
@@ -1115,12 +1563,17 @@ function initializeLivingTransition() {
 
     }
 
+
     if (portraitImage) {
+
       portraitImage.style.opacity = "0";
+
     }
 
 
-    /* FEATURED WORK — STAGGERED REVEAL */
+    /* ======================================================
+       FEATURED WORK — STAGGERED REVEAL
+    ====================================================== */
 
     const headingReveal =
       phase(progress, .60, .72);
@@ -1131,26 +1584,38 @@ function initializeLivingTransition() {
     const navigationReveal =
       phase(progress, .78, .94);
 
+
+    featuredSection.style.visibility =
+      progress >= .60 ? "visible" : "hidden";
+
     featuredSection.style.opacity = "1";
+
     featuredSection.style.transform = "none";
 
+
     if (featuredHeading) {
-      featuredHeading.style.opacity = headingReveal;
+
+      featuredHeading.style.opacity =
+        headingReveal;
+
     }
+
 
     if (featuredNavigation) {
+
       featuredNavigation.style.opacity =
         navigationReveal;
+
     }
 
+
     /*
-       IMPORTANT:
-       The carousel stays at opacity: 1.
+       The carousel stays at opacity 1.
 
        Only its covering pseudo-element moves.
 
-       This preserves the fix that eliminated
-       the original 64–65% first-scroll lag.
+       This preserves the existing solution
+       for the original first-scroll lag.
     */
 
     galleryViewport.style.setProperty(
@@ -1158,17 +1623,42 @@ function initializeLivingTransition() {
       galleryReveal
     );
 
+
+    /* ======================================================
+       ENABLE GALLERY AFTER SCROLL COMPLETION
+    ====================================================== */
+
+    const galleryReady =
+      progress >= .985;
+
+
     featuredSection.style.pointerEvents =
-      progress >= .985 ? "auto" : "none";
+      galleryReady ? "auto" : "none";
 
 
-    /* ARTWORK SHADE */
+    // Activate hover styling only when the
+    // cinematic transition has completed.
 
-    const darken = phase(progress, .32, .42);
-    const brighten = phase(progress, .59, .88);
+    featuredSection.classList.toggle(
+      "gallery-interactive",
+      galleryReady
+    );
+
+
+    /* ======================================================
+       ARTWORK SHADE
+    ====================================================== */
+
+    const darken =
+      phase(progress, .32, .42);
+
+    const brighten =
+      phase(progress, .59, .88);
+
 
     const shade =
       darken * (1 - brighten) * .35;
+
 
     if (imageShade) {
 
@@ -1178,33 +1668,58 @@ function initializeLivingTransition() {
     }
 
 
-    /* VIRTÙ → FIRST CARD HANDOFF */
+    /* ======================================================
+       VIRTÙ → FIRST CARD HANDOFF
+    ====================================================== */
 
-    const handoff = phase(progress, .94, .985);
+    const handoff =
+      phase(progress, .94, .985);
+
 
     if (firstImage) {
-      firstImage.style.opacity = handoff;
+
+      firstImage.style.opacity =
+        handoff;
+
     }
 
-    movingImage.style.opacity = 1 - handoff;
+
+    movingImage.style.opacity =
+      1 - handoff;
+
 
     movingImage.style.visibility =
-      handoff >= 1 ? "hidden" : "visible";
+      handoff >= 1
+        ? "hidden"
+        : "visible";
 
 
-    /* SCROLL PROGRESS */
+    /* ======================================================
+       SCROLL PROGRESS
+    ====================================================== */
 
     if (progressFill) {
+
       progressFill.style.width =
         `${progress * 100}%`;
+
     }
+
 
     const label =
       `${String(Math.round(progress * 100)).padStart(3, "0")}%`;
 
-    if (progressNumber && label !== lastLabel) {
-      progressNumber.textContent = label;
+
+    if (
+      progressNumber &&
+      label !== lastLabel
+    ) {
+
+      progressNumber.textContent =
+        label;
+
     }
+
 
     if (progressLabel) {
 
@@ -1214,6 +1729,7 @@ function initializeLivingTransition() {
           : "SCROLL TO UNFOLD";
 
     }
+
 
     lastLabel = label;
 
@@ -1228,17 +1744,21 @@ function initializeLivingTransition() {
 
     animationFrame = null;
 
+
     const delta = previousTime
       ? Math.min(timestamp - previousTime, 64)
       : 16.67;
+
 
     previousTime = timestamp;
 
     targetProgress = getTargetProgress();
 
+
     const duration = reducedMotion.matches
       ? 0
       : SMOOTHING_MS;
+
 
     if (duration <= 0) {
 
@@ -1254,18 +1774,25 @@ function initializeLivingTransition() {
 
     }
 
+
     if (
-      Math.abs(targetProgress - currentProgress) < .0001
+      Math.abs(
+        targetProgress - currentProgress
+      ) < .0001
     ) {
 
       currentProgress = targetProgress;
 
     }
 
+
     render(currentProgress);
 
+
     if (
-      Math.abs(targetProgress - currentProgress) >= .0001
+      Math.abs(
+        targetProgress - currentProgress
+      ) >= .0001
     ) {
 
       animationFrame =
@@ -1279,6 +1806,10 @@ function initializeLivingTransition() {
 
   }
 
+
+  /* ========================================================
+     REQUEST ANIMATION UPDATE
+  ======================================================== */
 
   function requestUpdate() {
 
@@ -1300,8 +1831,11 @@ function initializeLivingTransition() {
 
     measure();
 
-    currentProgress = getTargetProgress();
-    targetProgress = currentProgress;
+    currentProgress =
+      getTargetProgress();
+
+    targetProgress =
+      currentProgress;
 
     lastProgress = -1;
 
@@ -1316,10 +1850,16 @@ function initializeLivingTransition() {
 
   measure();
 
-  currentProgress = getTargetProgress();
-  targetProgress = currentProgress;
+  currentProgress =
+    getTargetProgress();
+
+  targetProgress =
+    currentProgress;
 
   render(currentProgress);
+
+
+  /* SCROLL */
 
   window.addEventListener(
     "scroll",
@@ -1327,29 +1867,43 @@ function initializeLivingTransition() {
     { passive: true }
   );
 
+
+  /* RESIZE */
+
   window.addEventListener(
     "resize",
     () => {
 
       updateGallery();
+
       remeasure();
 
     },
     { passive: true }
   );
 
+
+  /* FONT LOADING */
+
   if (document.fonts) {
 
     document.fonts.ready.then(() => {
 
       updateGallery();
+
       remeasure();
 
     });
 
   }
 
-  if (firstImage && !firstImage.complete) {
+
+  /* FIRST IMAGE LOADING */
+
+  if (
+    firstImage &&
+    !firstImage.complete
+  ) {
 
     firstImage.addEventListener(
       "load",
@@ -1358,6 +1912,9 @@ function initializeLivingTransition() {
     );
 
   }
+
+
+  /* REDUCED MOTION */
 
   reducedMotion.addEventListener(
     "change",
@@ -1371,33 +1928,40 @@ function initializeLivingTransition() {
    HOMEPAGE RESTORATION
 ========================================================== */
 
-window.addEventListener("pageshow", event => {
+window.addEventListener(
+  "pageshow",
+  event => {
 
-  // Only run when the browser restores a cached page.
-  // Fresh page loads use the normal initialization.
+    // Only run when the browser restores
+    // a cached page.
 
-  if (!event.persisted) return;
+    if (!event.persisted) return;
 
-  if (galleryTrack) {
 
-    galleryTrack.querySelectorAll(
-      ".home-journey-source-hidden"
-    ).forEach(image => {
+    if (galleryTrack) {
 
-      image.classList.remove(
-        "home-journey-source-hidden"
-      );
+      galleryTrack.querySelectorAll(
+        ".home-journey-source-hidden"
+      ).forEach(image => {
 
-    });
+        image.classList.remove(
+          "home-journey-source-hidden"
+        );
+
+      });
+
+    }
+
+
+    // Recalculate existing cinematic scroll
+    // positions without changing timing.
+
+    window.dispatchEvent(
+      new Event("resize")
+    );
 
   }
-
-  // Recalculate the existing cinematic scroll
-  // positions without changing its animation rules.
-
-  window.dispatchEvent(new Event("resize"));
-
-});
+);
 
 
 /* ==========================================================
@@ -1413,23 +1977,32 @@ function initializeDirectory() {
 
   if (!directory) return;
 
+
   const panels = [
     ...directory.querySelectorAll(
       ".directory-panel"
     )
   ];
 
+
   const canHover = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
   );
+
+
+  /* ========================================================
+     ACTIVATE DIRECTORY PANEL
+  ======================================================== */
 
   function setActivePanel(activePanel) {
 
     if (!activePanel) return;
 
+
     panels.forEach(panel => {
 
-      const isActive = panel === activePanel;
+      const isActive =
+        panel === activePanel;
 
       const trigger = panel.querySelector(
         ".directory-trigger"
@@ -1439,25 +2012,37 @@ function initializeDirectory() {
         ".directory-panel-content"
       );
 
+
       panel.classList.toggle(
         "is-active",
         isActive
       );
 
+
       if (trigger) {
+
         trigger.setAttribute(
           "aria-expanded",
           String(isActive)
         );
+
       }
 
+
       if (content) {
+
         content.inert = !isActive;
+
       }
 
     });
 
   }
+
+
+  /* ========================================================
+     DIRECTORY INTERACTIONS
+  ======================================================== */
 
   panels.forEach(panel => {
 
@@ -1465,7 +2050,8 @@ function initializeDirectory() {
       ".directory-trigger"
     );
 
-    // Desktop: hovering expands the panel.
+
+    /* DESKTOP HOVER */
 
     panel.addEventListener(
       "pointerenter",
@@ -1482,24 +2068,29 @@ function initializeDirectory() {
       }
     );
 
-    // All devices: clicking or tapping a panel
-    // explicitly selects it.
+
+    /* CLICK / TAP */
 
     if (trigger) {
 
       trigger.addEventListener(
         "click",
         () => {
+
           setActivePanel(panel);
+
         }
       );
 
-      // Keyboard users can also select panels.
+
+      /* KEYBOARD FOCUS */
 
       trigger.addEventListener(
         "focus",
         () => {
+
           setActivePanel(panel);
+
         }
       );
 
@@ -1507,17 +2098,20 @@ function initializeDirectory() {
 
   });
 
-  // Archive is the default expanded destination.
+
+  /* ========================================================
+     INITIAL DIRECTORY PANEL
+  ======================================================== */
 
   const initialPanel =
     directory.querySelector(
       ".directory-panel.is-active"
     ) || panels[0];
 
+
   setActivePanel(initialPanel);
 
 }
-
 
 
 /* ==========================================================
@@ -1539,6 +2133,7 @@ function initializeHomepage() {
   initializeDirectory();
 
 }
+
 
 if (document.readyState === "loading") {
 
