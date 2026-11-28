@@ -26,6 +26,8 @@
    02. THEME VARIABLES
 ========================================================== */
 
+/* DARK MODE — DEFAULT */
+
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -51,6 +53,8 @@ html[data-theme="dark"] {
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
+/* LIGHT MODE */
+
 html[data-theme="light"] {
   color-scheme: light;
 
@@ -70,6 +74,7 @@ html[data-theme="light"] {
   --monogram-stroke: rgba(25, 25, 24, .23);
 }
 
+
 /* ==========================================================
    03. GLOBAL
 ========================================================== */
@@ -82,11 +87,6 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: auto;
-  scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-  display: none;
 }
 
 body {
@@ -100,6 +100,15 @@ body {
 body.locked {
   overflow: hidden;
 }
+
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 
 a {
   color: inherit;
@@ -142,6 +151,7 @@ img {
   color: var(--muted);
 }
 
+
 /* ==========================================================
    04. THEME COLOUR TRANSITIONS
 ========================================================== */
@@ -159,6 +169,8 @@ body,
     color .45s ease,
     border-color .45s ease;
 }
+
+
 
 /* ==========================================================
    06. FIXED MINIMAL HEADER
@@ -240,6 +252,8 @@ body,
   width: 21px;
   transform: translateY(-4px) rotate(-45deg);
 }
+
+
 
 /* ==========================================================
    07. FULLSCREEN NAVIGATION
@@ -408,6 +422,8 @@ body,
   pointer-events: none;
 }
 
+
+
 /* ==========================================================
    09. LIVING TRANSITION
 ========================================================== */
@@ -434,6 +450,7 @@ body,
   background: var(--bg);
 }
 
+
 /* ==========================================================
    10. ARCHITECTURAL GRID
 ========================================================== */
@@ -456,6 +473,7 @@ body,
 .living-grid i:last-child {
   border-right: 1px solid var(--grid-line);
 }
+
 
 /* ==========================================================
    11. SPLASH
@@ -525,7 +543,10 @@ body,
   right: 0;
 }
 
+/* Entire hero activates both words together */
+
 @media (hover: hover) and (pointer: fine) {
+
   .living-sticky:hover .living-name-original {
     opacity: 0;
   }
@@ -533,18 +554,18 @@ body,
   .living-sticky:hover .living-name-hover {
     opacity: 1;
   }
+
 }
 
+/* Respect reduced-motion preferences */
+
 @media (prefers-reduced-motion: reduce) {
+
   .living-name-original,
   .living-name-hover {
     transition: none;
   }
 
-  .living-featured.gallery-interactive .gallery-card.selected .gallery-image {
-    animation: none;
-    outline-color: rgba(255, 255, 255, .65);
-  }
 }
 
 /* ==========================================================
@@ -616,6 +637,7 @@ body,
   font: 400 58px/1 var(--serif);
 }
 
+
 /* ==========================================================
    13. VIRTÙ ARTWORK
 ========================================================== */
@@ -653,6 +675,7 @@ body,
   opacity: 0;
 }
 
+
 .living-image-shade {
   position: absolute;
   inset: 0;
@@ -661,6 +684,7 @@ body,
   background: transparent;
   pointer-events: none;
 }
+
 
 /* ==========================================================
    14. INTRODUCTION
@@ -712,6 +736,7 @@ body,
   line-height: 1.9;
 }
 
+
 /* ==========================================================
    15. FEATURED WORK
 ========================================================== */
@@ -725,9 +750,7 @@ body,
 
   overflow: hidden;
 
-  visibility: hidden;
   opacity: 1;
-
   pointer-events: none;
   background: transparent;
 }
@@ -738,6 +761,7 @@ body,
   opacity: 0;
 }
 
+
 /* ==========================================================
    16. LAG-FREE GALLERY COVER
 ========================================================== */
@@ -746,6 +770,7 @@ body,
   position: relative;
   overflow: hidden;
   touch-action: pan-y;
+
   opacity: 1;
 }
 
@@ -756,7 +781,14 @@ body,
   inset: 0;
   z-index: 10;
 
-  background: var(--bg);
+  background:
+    repeating-linear-gradient(
+      to right,
+      var(--grid-line) 0 1px,
+      transparent 1px calc(100% / 6)
+    ),
+    var(--bg);
+
   pointer-events: none;
 
   transform: translate3d(
@@ -788,7 +820,7 @@ body,
   margin: 0;
 
   font-family: var(--serif);
-  font-size: clamp(60px, 7.5vw, 120px);
+  font-size: clamp(55px, 7vw, 110px);
   font-weight: 400;
 
   letter-spacing: -.045em;
@@ -803,6 +835,7 @@ body,
   letter-spacing: -.03em;
 }
 
+
 /* ==========================================================
    18. FEATURED CAROUSEL
 ========================================================== */
@@ -815,9 +848,7 @@ body,
 }
 
 .gallery-card {
-  position: relative;
-
-  flex: 0 0 clamp(294px, 44.1svh, 462px);
+  flex: 0 0 clamp(280px, 42svh, 440px);
   min-width: 0;
 
   cursor: pointer;
@@ -829,8 +860,8 @@ body,
   opacity: 1;
 }
 
-.gallery-card.selected {
-  z-index: 2;
+.gallery-card:hover {
+  opacity: 1;
 }
 
 .gallery-image {
@@ -841,38 +872,6 @@ body,
 
   overflow: hidden;
   background: #111112;
-
-  transform-origin: center top;
-  transition: transform .65s var(--ease);
-}
-
-.living-featured.gallery-interactive .gallery-card.selected .gallery-image {
-  transform: translateY(2px) scale(1.003);
-
-  outline: 1px solid rgba(220, 220, 220, .35);
-  outline-offset: 2px;
-
-  animation: galleryFrameGlow 4s ease-in-out infinite;
-}
-
-@keyframes galleryFrameGlow {
-  0%, 100% {
-    outline-color: rgba(220, 220, 220, .35);
-    box-shadow: none;
-  }
-
-  35%, 50% {
-    outline-color: rgba(255, 255, 255, .95);
-
-    box-shadow:
-      0 0 8px rgba(255, 255, 255, .28),
-      0 0 20px rgba(255, 255, 255, .12);
-  }
-
-  70% {
-    outline-color: rgba(220, 220, 220, .35);
-    box-shadow: none;
-  }
 }
 
 .gallery-image img {
@@ -886,10 +885,13 @@ body,
 
   filter: saturate(.85);
 
-  transition: filter .6s ease;
+  transition:
+    transform .9s var(--ease),
+    filter .6s ease;
 }
 
-.gallery-card.selected img {
+.gallery-card:hover img {
+  transform: scale(1.035);
   filter: saturate(1);
 }
 
@@ -902,6 +904,7 @@ body,
   margin: 0;
   color: var(--muted);
 }
+
 
 /* ==========================================================
    19. CAROUSEL NAVIGATION
@@ -1029,6 +1032,8 @@ body,
   color: var(--muted);
 }
 
+
+
 /* ==========================================================
    21. HOMEPAGE DIRECTORY — BASE
 ========================================================== */
@@ -1040,6 +1045,8 @@ body,
   background: var(--bg);
   color: var(--ink);
 }
+
+/* HEADING */
 
 .directory-heading {
   margin-bottom: 85px;
@@ -1061,6 +1068,9 @@ body,
   font-weight: 400;
   letter-spacing: -.045em;
 }
+
+
+/* THREE-COLUMN SYSTEM */
 
 .directory-panels {
   display: flex;
@@ -1135,27 +1145,37 @@ body,
   );
 }
 
+/* ARCHIVE */
+
 .directory-panel[data-directory="archive"]::before {
   background-image: url("../portfolio/assets/landscape.webp");
 }
+
+/* ABOUT */
 
 .directory-panel[data-directory="about"]::before {
   background-image: url("../portfolio/assets/sunset.webp");
 }
 
+/* CONTACT */
+
 .directory-panel[data-directory="contact"]::before {
   background-image: url("../portfolio/assets/contact.webp");
 }
 
+
 .directory-panel.is-active::before {
   opacity: .28;
 }
+
 
 .directory-trigger,
 .directory-panel-content {
   position: relative;
   z-index: 1;
 }
+
+/* TRIGGER */
 
 .directory-trigger {
   display: flex;
@@ -1221,6 +1241,8 @@ body,
   color: var(--ink);
 }
 
+/* EXPANDING CONTENT */
+
 .directory-panel-content {
   max-height: 0;
   min-width: 0;
@@ -1278,6 +1300,8 @@ body,
   line-height: 1.8;
 }
 
+/* DISCIPLINES / INFORMATION TAGS */
+
 .directory-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1300,6 +1324,8 @@ body,
   letter-spacing: .08em;
   line-height: 1.3;
 }
+
+/* DESTINATION BUTTON */
 
 .directory-link {
   display: inline-flex;
@@ -1392,11 +1418,15 @@ body,
   }
 }
 
+
 /* ==========================================================
    23. TABLET — 1000px
 ========================================================== */
 
 @media (max-width: 1000px) {
+
+  /* NAVIGATION */
+
   .menu-screen {
     grid-template-columns: 1fr;
   }
@@ -1414,9 +1444,14 @@ body,
     font-size: clamp(58px, 8vw, 90px);
   }
 
+
+  /* HERO */
+
   .living-name {
     font-size: 15vw;
   }
+
+  /* FEATURED WORK */
 
   .gallery-card {
     flex-basis: clamp(240px, 36svh, 340px);
@@ -1429,6 +1464,8 @@ body,
   .section-top h2 {
     font-size: 7vw;
   }
+
+  /* HOMEPAGE DIRECTORY */
 
   .directory {
     padding: 90px 4.5% 40px;
@@ -1460,6 +1497,8 @@ body,
     max-height: 550px;
   }
 
+  /* EXISTING ABOUT / CONTACT */
+
   .about {
     gap: 5%;
     padding-inline: 6%;
@@ -1468,20 +1507,27 @@ body,
   .about-visual {
     height: 550px;
   }
+
 }
+
 
 /* ==========================================================
    24. SMALL TABLET — 900px
 ========================================================== */
 
 @media (max-width: 900px) {
+
+  /* NAVIGATION */
+
   .menu-left {
     padding-inline: 7%;
   }
-
+  
   .menu-links a {
     font-size: clamp(58px, 8vw, 90px);
   }
+
+  /* HOMEPAGE DIRECTORY */
 
   .directory-panels,
   .directory-panel {
@@ -1518,6 +1564,8 @@ body,
     font-size: 10px;
   }
 
+  /* EXISTING ABOUT / CONTACT */
+
   .about {
     padding-block: 110px;
   }
@@ -1539,13 +1587,18 @@ body,
     grid-template-columns: 1fr 1fr;
     gap: 50px;
   }
+
 }
+
 
 /* ==========================================================
    25. MOBILE — 700px
 ========================================================== */
 
 @media (max-width: 700px) {
+
+  /* HEADER */
+
   .site-header {
     height: 85px;
     padding: 20px 6%;
@@ -1558,6 +1611,9 @@ body,
   .menu-lines {
     width: 27px;
   }
+
+  
+  /* NAVIGATION */
 
   .menu-screen {
     grid-template-columns: 1fr;
@@ -1596,6 +1652,9 @@ body,
   .menu-right {
     display: none;
   }
+
+
+  /* SPLASH */
 
   .living-name {
     font-size: clamp(65px, 16vw, 120px);
@@ -1639,12 +1698,16 @@ body,
     font-size: 40px;
   }
 
+  /* VIRTÙ ARTWORK */
+
   .living-image {
     top: 26%;
     left: 27%;
     width: 46%;
     height: 48%;
   }
+
+  /* INTRODUCTION */
 
   .living-introduction {
     width: 86%;
@@ -1658,6 +1721,8 @@ body,
     font-size: 10px;
   }
 
+  /* FEATURED WORK */
+
   .living-featured {
     padding: 12vh 6% 7vh;
   }
@@ -1666,7 +1731,6 @@ body,
     align-items: flex-start;
     margin-bottom: 26px;
   }
-
   .section-top h2 {
     font-size: clamp(42px, 9vw, 70px);
   }
@@ -1711,6 +1775,8 @@ body,
   .living-progress-number {
     font-size: 8px;
   }
+
+  /* HOMEPAGE DIRECTORY */
 
   .directory {
     padding: 75px 6% 35px;
@@ -1774,6 +1840,7 @@ body,
 
   .directory-panel::before {
     width: 100%;
+
     background-position: center;
 
     -webkit-mask-image: linear-gradient(
@@ -1794,6 +1861,8 @@ body,
   .directory-panel.is-active::before {
     opacity: .12;
   }
+
+  /* EXISTING ABOUT / CONTACT */
 
   .about {
     grid-template-columns: 1fr;
@@ -1822,13 +1891,18 @@ body,
     grid-template-columns: 1fr;
     gap: 65px;
   }
+
 }
+
 
 /* ==========================================================
    26. COMPACT MOBILE — 550px
 ========================================================== */
 
 @media (max-width: 550px) {
+
+  /* SPLASH */
+
   .living-name {
     font-size: 17vw;
   }
@@ -1848,6 +1922,8 @@ body,
   .living-edition strong {
     font-size: 35px;
   }
+
+  /* FEATURED WORK */
 
   .living-featured {
     padding-top: 11vh;
@@ -1872,6 +1948,8 @@ body,
   .gallery-counter {
     font-size: 12px;
   }
+
+  /* HOMEPAGE DIRECTORY */
 
   .directory {
     padding: 65px 5% 30px;
@@ -1907,6 +1985,8 @@ body,
     font-size: 11px;
   }
 
+  /* EXISTING ABOUT / CONTACT */
+
   .about-visual {
     height: 420px;
   }
@@ -1933,13 +2013,18 @@ body,
     font-size: 10px;
     letter-spacing: .07em;
   }
+
 }
+
 
 /* ==========================================================
    27. SMALL MOBILE — 420px
 ========================================================== */
 
 @media (max-width: 420px) {
+
+  /* HEADER / NAVIGATION */
+
   .site-header {
     padding-inline: 5%;
   }
@@ -1965,6 +2050,8 @@ body,
     font-size: 8px;
   }
 
+  /* SPLASH */
+
   .living-description {
     max-width: 150px;
   }
@@ -1972,6 +2059,8 @@ body,
   .living-edition .micro {
     font-size: 8px;
   }
+
+  /* FEATURED WORK */
 
   .living-featured {
     padding-inline: 5%;
@@ -1991,6 +2080,8 @@ body,
     height: 18px;
   }
 
+  /* HOMEPAGE DIRECTORY */
+
   .directory-panel {
     min-height: 125px;
     padding: 55px 18px 20px;
@@ -2006,6 +2097,7 @@ body,
 
   .directory-panel-content h3 {
     font-size: clamp(28px, 7vw, 36px);
+
   }
 
   .directory-panel-content p {
@@ -2017,7 +2109,10 @@ body,
     max-height: 850px;
   }
 
+  /* EXISTING ABOUT / CONTACT */
+
   .about-facts {
     gap: 15px;
   }
+
 }
