@@ -9,7 +9,7 @@
    02. EDITORIAL
    03. PACKAGING
    04. POSTERS
-   05. DIGITAL
+   05. WEB DESIGN
    06. IDENTITY
    07. PHOTOGRAPHY
 
@@ -96,7 +96,7 @@ const CATEGORIES = [
   },
   {
     id: "digital",
-    title: "Digital",
+    title: "Web Design",
     subtitle: "WEB / INTERACTION",
     image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1400&q=85",
     description: "Digital experiences shaped by storytelling, thoughtful interaction, and visual clarity. Websites, interfaces, and interactive concepts."
@@ -872,8 +872,8 @@ const PROJECTS = [
 
 
   /* ========================================================
-     D. DIGITAL
-     CATEGORY: digital
+     D. WEB DESIGN
+     CATEGORY: WEB DESIGN
 
      01. Chapter & Coffee — website
      02. Lumen — uiux
