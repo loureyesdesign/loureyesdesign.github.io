@@ -938,7 +938,7 @@ const PROJECTS = [
     layout: "uiux",
     type: "UI/UX Design / Personal Memory Archive",
     year: "2026",
-    featured: true,
+    featured: false,
 
     image: "portfolio/digital/lumen/thumbnail.webp",
 
@@ -1068,7 +1068,7 @@ const PROJECTS = [
     layout: "identity",
     type: "Visual Identity",
     year: "2025",
-    featured: false,
+    featured: true,
 
     image: "portfolio/identity/everblu/thumbnail.webp",
 
