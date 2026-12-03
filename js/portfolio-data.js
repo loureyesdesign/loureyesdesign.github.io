@@ -557,7 +557,7 @@ const PROJECTS = [
     layout: "editorial",
     type: "Editorial Brochure /  Exhibition Brochure",
     year: "2026",
-    featured: true,
+    featured: false,
 
     image: "portfolio/editorial/organica/thumbnail.webp",
 
@@ -808,7 +808,7 @@ const PROJECTS = [
     layout: "posters",
     type: "Game Posters",
     year: "2026",
-    featured: null,
+    featured: true,
 
     image: "portfolio/posters/game-posters/thumbnail.webp",
 
