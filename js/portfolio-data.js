@@ -296,7 +296,7 @@ const PROJECTS = [
       },
 
       {
-        src: "portfolio/editorial/virtu/mockup/editorial-page.webp",
+        src: "portfolio/editorial/virtu/mockup/spread-1.webp",
         label: "Publication Mockup 01",
         description: "",
         credits: [
@@ -307,7 +307,22 @@ const PROJECTS = [
           }
         ],
         group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/virtu/mockup/spread-2.webp",
+        label: "Publication Mockup 02",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
       }
+
     ],
 
     livePreview: null
@@ -414,7 +429,53 @@ const PROJECTS = [
             url: "https://unsplash.com/photos/people-standing-in-front-of-store-during-night-time-0IvwihAQy5s"
           }
         ]
-      }
+      },
+      
+      // MOCKUPS
+      
+      {
+        src: "portfolio/editorial/nippon-bites/mockup/cover.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-hard-cover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/nippon-bites/mockup/recipe-1.webp",
+        label: "Recipe Page 01",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-hard-cover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+      
+      {
+        src: "portfolio/editorial/nippon-bites/mockup/recipe-2.webp",
+        label: "Recipe Page 02",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-hard-cover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+
     ],
 
     livePreview: null
@@ -532,7 +593,52 @@ const PROJECTS = [
             url: ""
           }
         ]
-      }
+      },
+     
+      // MOCKUPS
+      
+      {
+        src: "portfolio/editorial/helvetica/mockup/cover.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-a4-hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/helvetica/mockup/spread-1.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-a4-hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/helvetica/mockup/spread-2.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-a4-hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
     ],
 
     livePreview: null
@@ -601,7 +707,21 @@ const PROJECTS = [
       
       {
         src: "portfolio/editorial/crime-punishment/mockup/cover-01.webp",
-        label: "Front Cover Mockup",
+        label: "Front Cover Mockup 01",
+        description: "",
+        credits: [
+          {
+            name: "Paperback book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/perfect-bound-paperback-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/crime-punishment/mockup/cover-02.webp",
+        label: "Front Cover Mockup 02",
         description: "",
         credits: [
           {
