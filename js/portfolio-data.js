@@ -296,7 +296,7 @@ const PROJECTS = [
       },
 
       {
-        src: "portfolio/editorial/virtu/mockup/editorial-spread-1.webp",
+        src: "portfolio/editorial/virtu/mockup/page-1.webp",
         label: "Publication Mockup 01",
         description: "",
         credits: [
@@ -310,7 +310,7 @@ const PROJECTS = [
       },
 
       {
-        src: "portfolio/editorial/virtu/mockup/editorial-spread-2.webp",
+        src: "portfolio/editorial/virtu/mockup/page-2.webp",
         label: "Publication Mockup 02",
         description: "",
         credits: [
@@ -321,7 +321,7 @@ const PROJECTS = [
           }
         ],
         group: "mockup"
-      }
+      },
 
     ],
 
