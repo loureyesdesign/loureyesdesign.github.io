@@ -42,6 +42,8 @@ const pad = number =>
 const workState = {
   project: null,
   images: [],
+  mockups: [],
+  lightboxImages: [],
   lightboxIndex: 0,
   zoom: 1,
   panX: 0,
@@ -1611,6 +1613,164 @@ function renderEditorial(images, container) {
     childList: true,
     subtree: true
   });
+
+}
+
+/* ==========================================================
+   EDITORIAL — PUBLICATION & MOCKUPS TABS
+========================================================== */
+
+function renderEditorialTabs(
+  publicationImages,
+  mockupImages,
+  container
+) {
+
+  const presentation = makeElement(
+    "section",
+    "work-editorial"
+  );
+
+
+  /* --------------------------------------------------------
+     TAB SWITCHER
+  -------------------------------------------------------- */
+
+  const switcher = makeElement(
+    "div",
+    "website-view-switch"
+  );
+
+  switcher.setAttribute("role", "group");
+
+  switcher.setAttribute(
+    "aria-label",
+    "Editorial presentation mode"
+  );
+
+  const tabs = [
+    {
+      id: "publication",
+      label: "PUBLICATION"
+    },
+    {
+      id: "mockups",
+      label: "MOCKUPS"
+    }
+  ];
+
+  const buttons = {};
+  const panels = {};
+
+  tabs.forEach(tab => {
+
+    const button = makeElement(
+      "button",
+      "",
+      tab.label
+    );
+
+    button.type = "button";
+
+    const panel = makeElement("div");
+
+    buttons[tab.id] = button;
+    panels[tab.id] = panel;
+
+    switcher.appendChild(button);
+
+  });
+
+
+  /* --------------------------------------------------------
+     PUBLICATION PANEL
+  -------------------------------------------------------- */
+
+  renderEditorial(
+    publicationImages,
+    panels.publication
+  );
+
+
+  /* --------------------------------------------------------
+     MOCKUPS GALLERY
+  -------------------------------------------------------- */
+
+  const mockupEntries = mockupImages.map(
+    (image, index) => ({
+      image,
+      index: publicationImages.length + index
+    })
+  );
+
+  const mockupGallery = createStandardGallery(
+    mockupEntries,
+    {
+      instruction: "EXPLORE THE MOCKUPS"
+    }
+  );
+
+  panels.mockups.appendChild(
+    mockupGallery.panel
+  );
+
+
+  /* --------------------------------------------------------
+     TAB NAVIGATION
+  -------------------------------------------------------- */
+
+  function switchView(mode) {
+
+    tabs.forEach(tab => {
+
+      const active = tab.id === mode;
+
+      panels[tab.id].hidden = !active;
+
+      buttons[tab.id].classList.toggle(
+        "active",
+        active
+      );
+
+      buttons[tab.id].setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+    if (mode === "mockups") {
+
+      mockupGallery.refresh();
+
+    }
+
+  }
+
+
+  tabs.forEach(tab => {
+
+    buttons[tab.id].addEventListener(
+      "click",
+      () => switchView(tab.id)
+    );
+
+  });
+
+
+  /* --------------------------------------------------------
+     INITIALIZE
+  -------------------------------------------------------- */
+
+  presentation.append(
+    switcher,
+    panels.publication,
+    panels.mockups
+  );
+
+  container.appendChild(presentation);
+
+  switchView("publication");
 
 }
 
@@ -4027,6 +4187,28 @@ function renderWork() {
     project.images
   );
 
+  const editorialPublicationImages =
+    project.layout === "editorial"
+      ? workState.images.filter(
+          image => image.group === "publication"
+        )
+      : [];
+
+  workState.mockups =
+    project.layout === "editorial"
+      ? workState.images.filter(
+          image => image.group === "mockup"
+        )
+      : [];
+
+  workState.lightboxImages =
+    project.layout === "editorial"
+      ? [
+          ...editorialPublicationImages,
+          ...workState.mockups
+        ]
+      : workState.images;
+
   const isPhotography =
     String(project.layout).toLowerCase() === "photography" ||
     String(project.category).toLowerCase() === "photography";
@@ -4177,13 +4359,13 @@ function renderWork() {
     switch (project.layout) {
 
       case "editorial":
-
-        renderEditorial(
-          workState.images,
+        renderEditorialTabs(
+          editorialPublicationImages,
+          workState.mockups,
           container
         );
-
         break;
+        
 
 
       case "packaging":
@@ -4431,7 +4613,9 @@ function resetLightboxZoom() {
 
 function showLightboxImage(index) {
 
-  const images = workState.images;
+  const images = workState.lightboxImages.length
+    ? workState.lightboxImages
+    : workState.images;
 
   if (!images.length) return;
 
