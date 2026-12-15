@@ -356,8 +356,10 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/stainless-steel-fork-on-white-ceramic-plate-G675o-lxbnQ"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-01.webp",
         label: "Editorial Spread 01",
@@ -368,8 +370,10 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/selective-focus-photography-of-red-and-black-chinese-lanterns-HvhinFxq4_s"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-02.webp",
         label: "Editorial Spread 02",
@@ -380,8 +384,10 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/a-plate-of-food-with-chopsticks-and-a-bowl-of-rice-dOFxWZw_GyQ"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-03.webp",
         label: "Table of Contents",
@@ -392,8 +398,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-04.webp",
         label: "Recipe Page 01",
@@ -404,8 +412,10 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-Mbu4XIn6ZsI"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-05.webp",
         label: "Recipe Page 02",
@@ -416,8 +426,10 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/two-pieces-of-sushi-on-a-white-plate-sstgHyZkstE"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/nippon-bites/spread-06.webp",
         label: "Editorial Spread 06",
@@ -428,7 +440,8 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/people-standing-in-front-of-store-during-night-time-0IvwihAQy5s"
           }
-        ]
+        ],
+        group: "publication"
       },
       
       // MOCKUPS
@@ -508,8 +521,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-01.webp",
         label: "Editorial Spread 01",
@@ -520,8 +535,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-02.webp",
         label: "Editorial Spread 02",
@@ -532,8 +549,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-03.webp",
         label: "Editorial Spread 03",
@@ -544,8 +563,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-04.webp",
         label: "Editorial Spread 04",
@@ -556,8 +577,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-05.webp",
         label: "Editorial Spread 05",
@@ -568,8 +591,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-06.webp",
         label: "Editorial Spread 06",
@@ -580,8 +605,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/helvetica/spread-07.webp",
         label: "Editorial Spread 07",
@@ -592,7 +619,8 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
      
       // MOCKUPS
