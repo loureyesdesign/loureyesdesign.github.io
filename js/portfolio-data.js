@@ -168,7 +168,8 @@ const PROJECTS = [
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/436603"
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-01.webp",
@@ -180,7 +181,8 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-02.webp",
@@ -192,7 +194,8 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/white-and-brown-concrete-building-Mfb4TEExET4"
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-03.webp",
@@ -204,13 +207,13 @@ const PROJECTS = [
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/436208"
           },
-
           {
             name: "Francesco d'Ubertino Verdi",
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/435594"
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-04.webp",
@@ -222,20 +225,18 @@ const PROJECTS = [
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/437156"
           },
-
           {
             name: "Francesco Francia",
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/436335"
           },
-
           {
             name: "Luca Signorelli",
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/437673"
           }
-
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-05.webp",
@@ -247,7 +248,8 @@ const PROJECTS = [
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/435722"
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/virtu/spread-06.webp",
@@ -259,12 +261,58 @@ const PROJECTS = [
             source: "The Met Museum Collection",
             url: "https://www.metmuseum.org/art/collection/search/437891"
           }
-        ]
+        ],
+        group: "publication"
+      },
+
+      // MOCKUPS
+      
+      {
+        src: "portfolio/editorial/virtu/mockup/cover.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/virtu/mockup/frontend.webp",
+        label: "Front End",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
+      {
+        src: "portfolio/editorial/virtu/mockup/editorial-page.webp",
+        label: "Publication Mockup 01",
+        description: "",
+        credits: [
+          {
+            name: "Hardcover book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/hardcover-book-mockup/"
+          }
+        ],
+        group: "mockup"
       }
     ],
 
     livePreview: null
   },
+
 
 
   /* NIPPON BITES — COOKBOOK */
@@ -517,8 +565,10 @@ const PROJECTS = [
             source: "iStock",
             url: "https://www.istockphoto.com/photo/man-in-a-suit-walking-down-a-hallway-in-black-and-white-gm115700108-14193553"
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/crime-punishment/cover-2.webp",
         label: "Pattern-Based Concept",
@@ -529,8 +579,10 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
+
       {
         src: "portfolio/editorial/crime-punishment/cover-3.webp",
         label: "Typographic Concept",
@@ -541,8 +593,26 @@ const PROJECTS = [
             source: "",
             url: ""
           }
-        ]
-      }
+        ],
+        group: "publication"
+      },
+
+      // MOCKUPS
+      
+      {
+        src: "portfolio/editorial/crime-punishment/mockup/cover-01.webp",
+        label: "Front Cover Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Paperback book mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/perfect-bound-paperback-book-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
+
     ],
 
     livePreview: null
@@ -575,7 +645,8 @@ const PROJECTS = [
             source: "Unsplash",
             url: ""
           }
-        ]
+        ],
+        group: "publication"
       },
       {
         src: "portfolio/editorial/organica/02.webp",
@@ -605,8 +676,25 @@ const PROJECTS = [
             source: "Unsplash",
             url: "https://unsplash.com/photos/horse-drawn-cart-on-river-path-8E31onOcVXg"
           },
-        ]
-      }
+        ],
+        group: "publication"
+      },
+
+      // MOCKUPS
+
+      {
+        src: "portfolio/editorial/organica/mockup/brochure.webp",
+        label: "Brochure Mockup",
+        description: "",
+        credits: [
+          {
+            name: "Square trifold flyer mockup",
+            source: "mockups-design",
+            url: "https://mockups-design.com/free-square-trifold-flyer-mockup/"
+          }
+        ],
+        group: "mockup"
+      },
     ],
 
     livePreview: null
@@ -638,6 +726,9 @@ const PROJECTS = [
     description:
       "Atelier Thé is a French-inspired tea brand concept that explores elegance, craftsmanship, and contemporary packaging design. Developed through a refined visual identity, the project combines sophisticated typography, a considered colour palette, and minimalist composition to create a distinctive packaging experience. The design reflects the artisanal character of the brand while establishing a sense of understated luxury.",
 
+    
+    // MOCKUPS
+
     images: [
       {
         src: "portfolio/packaging/atelier-the/mockup.webp",
@@ -652,6 +743,9 @@ const PROJECTS = [
         ],
         group: "mockup"
       },
+
+      // ASSETS
+
       {
         src: "portfolio/packaging/atelier-the/dieline.webp",
         label: "Packaging Dieline",
@@ -685,6 +779,8 @@ const PROJECTS = [
 
     description:
       "A packaging redesign for Duinkerken Pancake Mix, exploring a refreshed visual identity through contemporary typography, refined composition, and thoughtful product presentation. The redesign focuses on improving visual hierarchy and shelf appeal while maintaining a clear connection to the product's identity, creating a cohesive and approachable packaging experience.",
+    
+    // MOCKUPS
 
     images: [
       {
@@ -713,6 +809,9 @@ const PROJECTS = [
         ],
         group: "mockup"
       },
+
+      // ASSETS
+
       {
         src: "portfolio/packaging/duinkerken/dieline.webp",
         label: "Packaging Dieline",
