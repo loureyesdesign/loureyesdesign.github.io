@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Explore the menu at Vita Contadina: Italian antipasti, handmade pasta, secondi and traditional desserts.">
+
+  <title>Il Menù | Vita Contadina</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="index.html" aria-label="Vita Contadina home">
+        <span class="brand-name">Vita Contadina</span>
+        <span class="brand-caption">RISTORANTE ITALIANO</span>
+      </a>
+
+      <button class="menu-toggle" type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html" aria-current="page">Il Menù</a>
+        <a href="events.html">Eventi</a>
+        <a href="news.html">Novità</a>
+        <a href="contact.html">Contatti</a>
+        <a href="reservations.html" class="nav-reserve">
+          Prenota un Tavolo <span>↗</span>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- MENU HERO -->
+
+    <section class="menu-hero" aria-labelledby="menu-title">
+      <div class="menu-hero-image"></div>
+      <div class="menu-hero-overlay"></div>
+
+      <div class="menu-hero-inner">
+
+        <span class="menu-hero-eyebrow">
+          VITA CONTADINA · RISTORANTE ITALIANO
+        </span>
+
+        <span class="menu-hero-script">Buon appetito</span>
+
+        <h1 id="menu-title">Il Menù.</h1>
+
+        <div class="menu-hero-rule"></div>
+
+        <p>Rustic Italian Dishes, Made with Love</p>
+      </div>
+
+      <div class="menu-hero-bottom">
+        <span>LA NOSTRA CUCINA</span>
+        <span>TORONTO</span>
+      </div>
+    </section>
+
+
+    <!-- MENU INTRODUCTION -->
+
+    <section class="menu-intro">
+
+      <span class="menu-intro-ornament" aria-hidden="true">✳</span>
+
+      <span class="section-label">LA NOSTRA CUCINA</span>
+
+      <h2>
+        I sapori della<br>
+        <em>tradizione.</em>
+      </h2>
+
+      <div class="menu-intro-rule"></div>
+
+      <p>
+        Fresh ingredients, time-honored recipes,
+        and the pleasures of the Italian table.
+      </p>
+
+    </section>
+
+
+    <!-- MAIN RESTAURANT MENU -->
+
+    <section class="restaurant-menu" aria-label="Food menu">
+
+      <div class="restaurant-menu-inner">
+
+        <div class="restaurant-menu-header">
+          <span>VITA CONTADINA</span>
+          <span>RISTORANTE ITALIANO</span>
+        </div>
+
+        <div class="restaurant-menu-divider"></div>
+
+        <div class="menu-categories">
+
+          <!-- ANTIPASTI -->
+
+          <section class="menu-category" aria-labelledby="antipasti-title">
+
+            <div class="category-heading">
+              <h3 id="antipasti-title">Antipasti</h3>
+              <span>Per cominciare</span>
+            </div>
+
+            <div class="category-rule"></div>
+
+            <div class="menu-dishes">
+
+              <article class="menu-dish">
+                <h4>Bruschetta al Pomodoro</h4>
+                <p>Grilled bread, fresh tomato, garlic, basil</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Burrata e Prosciutto</h4>
+                <p>Creamy burrata, thin-sliced prosciutto, olive oil drizzle</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Carciofi Fritti</h4>
+                <p>Crispy fried artichokes with lemon aioli</p>
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <!-- PASTA -->
+
+          <section class="menu-category" aria-labelledby="pasta-title">
+
+            <div class="category-heading">
+              <h3 id="pasta-title">Pasta</h3>
+              <span>La nostra specialità</span>
+            </div>
+
+            <div class="category-rule"></div>
+
+            <div class="menu-dishes">
+
+              <article class="menu-dish">
+                <h4>Tagliatelle al Ragù</h4>
+                <p>Slow-cooked beef ragù, hand-cut pasta</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Gnocchi al Pesto</h4>
+                <p>Potato gnocchi with basil pesto and Parmigiano</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Spaghetti Aglio e Olio</h4>
+                <p>Garlic, chili, olive oil, and a sprinkle of parsley</p>
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <!-- SECONDI -->
+
+          <section class="menu-category" aria-labelledby="secondi-title">
+
+            <div class="category-heading">
+              <h3 id="secondi-title">Secondi</h3>
+              <span>I piatti principali</span>
+            </div>
+
+            <div class="category-rule"></div>
+
+            <div class="menu-dishes">
+
+              <article class="menu-dish">
+                <h4>Pollo alla Griglia</h4>
+                <p>Grilled herb chicken, roasted vegetables</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Branzino al Forno</h4>
+                <p>Oven-baked sea bass, lemon and capers</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Melanzane alla Parmigiana</h4>
+                <p>Layered eggplant, tomato sauce, mozzarella</p>
+              </article>
+
+            </div>
+
+          </section>
+
+
+          <!-- DOLCI -->
+
+          <section class="menu-category" aria-labelledby="dolci-title">
+
+            <div class="category-heading">
+              <h3 id="dolci-title">Dolci</h3>
+              <span>Per finire in dolcezza</span>
+            </div>
+
+            <div class="category-rule"></div>
+
+            <div class="menu-dishes">
+
+              <article class="menu-dish">
+                <h4>Tiramisu della Casa</h4>
+                <p>Espresso-soaked ladyfingers, mascarpone cream</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Panna Cotta</h4>
+                <p>Vanilla custard with berry compote</p>
+              </article>
+
+              <article class="menu-dish">
+                <h4>Affogato</h4>
+                <p>Espresso poured over gelato</p>
+              </article>
+
+            </div>
+
+          </section>
+
+        </div>
+
+        <div class="restaurant-menu-bottom">
+          <span class="menu-bottom-ornament" aria-hidden="true">✳</span>
+          <span>BUON APPETITO</span>
+          <span>VITA CONTADINA</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOD PHOTOGRAPHY -->
+
+    <section class="menu-photography" aria-label="Italian cuisine photography">
+
+      <figure class="menu-photo-large">
+        <img
+          src="images/menu-pasta.webp"
+          alt="An Italian pasta dish served at the table"
+          loading="lazy">
+      </figure>
+
+      <figure class="menu-photo-small">
+        <img
+          src="images/menu-dessert.webp"
+          alt="A traditional Italian dessert"
+          loading="lazy">
+      </figure>
+
+    </section>
+
+
+    <!-- RESERVATIONS -->
+
+    <section class="menu-reservations">
+
+      <div class="menu-reservations-inner">
+
+        <span class="section-label light">
+          PRENOTAZIONI
+        </span>
+
+        <span class="menu-reservation-ornament" aria-hidden="true">✳</span>
+
+        <h2>
+          Vi aspettiamo<br>
+          <em>a tavola.</em>
+        </h2>
+
+        <p>
+          We look forward to welcoming you to Vita Contadina.
+        </p>
+
+        <a href="reservations.html" class="menu-reserve-button">
+          Reserve a Table <span>↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-upper">
+
+      <div class="footer-identity">
+        <span class="footer-script">Con amore,</span>
+        <h2>Vita Contadina</h2>
+        <span class="footer-subtitle">
+          RISTORANTE ITALIANO · TORONTO
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">ESPLORA</span>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html">Il Menù</a>
+        <a href="events.html">Eventi & Catering</a>
+        <a href="news.html">Novità</a>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">VISITACI</span>
+        <a href="reservations.html">Prenotazioni</a>
+        <a href="contact.html">Contatti</a>
+      </div>
+
+    </div>
+
+    <div class="footer-lower">
+      <span>© 2026 VITA CONTADINA</span>
+      <span>UN'ESPERIENZA ITALIANA</span>
+      <a href="#top">TORNA SU ↑</a>
+    </div>
+
+  </footer>
+
+
+  <!-- MOBILE NAVIGATION -->
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation" : "Close navigation"
+      );
+
+      mainNav.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        mainNav.classList.remove("is-open");
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Get in touch with Vita Contadina, an Italian restaurant in Toronto. Find our hours, contact details, and enquiry information.">
+
+  <title>Contatti | Vita Contadina</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="index.html" aria-label="Vita Contadina home">
+        <span class="brand-name">Vita Contadina</span>
+        <span class="brand-caption">RISTORANTE ITALIANO</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html">Il Menù</a>
+        <a href="events.html">Eventi</a>
+        <a href="news.html">Novità</a>
+        <a href="contact.html" aria-current="page">Contatti</a>
+        <a href="reservations.html" class="nav-reserve">
+          Prenota un Tavolo <span>↗</span>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- CONTACT HERO -->
+
+    <section class="contact-hero" aria-labelledby="contact-title">
+
+      <div class="contact-hero-image"></div>
+      <div class="contact-hero-overlay"></div>
+
+      <div class="contact-hero-inner">
+
+        <span class="contact-hero-eyebrow">
+          VITA CONTADINA · RISTORANTE ITALIANO
+        </span>
+
+        <span class="contact-hero-script">
+          Siamo qui per voi
+        </span>
+
+        <h1 id="contact-title">Contatti.</h1>
+
+        <div class="contact-hero-rule"></div>
+
+        <p>We'd Love to Hear From You</p>
+
+      </div>
+
+      <div class="contact-hero-bottom">
+        <span>PARLIAMONE</span>
+        <span>TORONTO</span>
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT INFORMATION + ENQUIRY -->
+
+    <section class="contact-main" aria-labelledby="contact-main-title">
+
+      <div class="contact-details">
+
+        <span class="section-label">METTITI IN CONTATTO</span>
+
+        <h2 id="contact-main-title">
+          Una parola,<br>
+          <em>un saluto.</em>
+        </h2>
+
+        <div class="gold-rule"></div>
+
+        <p class="contact-description">
+          We'd love to hear from you! Whether it's a question
+          about our menu or a special request, our team is
+          here to help.
+        </p>
+
+        <div class="contact-information">
+
+          <div class="contact-information-item">
+            <span class="contact-information-label">TELEFONO</span>
+            <a href="tel:+14165559274">(416) 555-9274</a>
+          </div>
+
+          <div class="contact-information-item">
+            <span class="contact-information-label">EMAIL</span>
+            <a href="mailto:hello@vitacontadina.ca">
+              hello@vitacontadina.ca
+            </a>
+          </div>
+
+          <div class="contact-information-item">
+            <span class="contact-information-label">INDIRIZZO</span>
+            <p>123 Via del Sole<br>Toronto, ON</p>
+          </div>
+
+          <div class="contact-information-item">
+            <span class="contact-information-label">ORARI DI APERTURA</span>
+            <p>Tuesday – Sunday<br>12:00 PM – 10:00 PM</p>
+            <span class="contact-closed">Closed Monday</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CONTACT FORM -->
+
+      <div class="contact-form-panel">
+
+        <span class="section-label">SCRIVICI</span>
+
+        <h2>Leave us a message.</h2>
+
+        <p class="form-introduction">
+          Questions, special requests, or celebrations —
+          tell us what you have in mind.
+        </p>
+
+        <form id="contact-form">
+
+          <div class="form-row">
+
+            <div class="form-field">
+              <label for="contact-name">YOUR NAME *</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Your name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">EMAIL ADDRESS *</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="Your email address"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">ENQUIRY TYPE</label>
+            <select id="contact-subject" name="subject">
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="Reservation Enquiry">Reservations</option>
+              <option value="Private Dining">Private Dining</option>
+              <option value="Catering">Catering</option>
+              <option value="Other Enquiry">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">YOUR MESSAGE *</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="6"
+              placeholder="How can we help you?"
+              required
+            ></textarea>
+          </div>
+
+          <button class="contact-submit" type="submit">
+            Open Email Draft
+            <span aria-hidden="true">↗</span>
+          </button>
+
+          <p class="form-note">
+            This opens your email app with your message prepared.
+            You will need to send the email from there.
+          </p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+    <!-- ATMOSPHERE / SOCIAL -->
+
+    <section class="contact-follow">
+
+      <div class="contact-follow-image">
+        <img
+          src="images/contact-dining.webp"
+          alt="Warm, intimate Italian restaurant dining atmosphere"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="contact-follow-content">
+
+        <span class="section-label light">
+          SEGUICI SU INSTAGRAM
+        </span>
+
+        <span class="contact-follow-script">
+          A presto,
+        </span>
+
+        <h2>
+          Ci vediamo<br>
+          <em>a tavola.</em>
+        </h2>
+
+        <div class="gold-rule"></div>
+
+        <p>
+          Follow us on Instagram for daily specials
+          and behind-the-scenes moments.
+        </p>
+
+        <span class="contact-instagram">
+          @VitaContadinaTO
+        </span>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-upper">
+
+      <div class="footer-identity">
+        <span class="footer-script">Con amore,</span>
+        <h2>Vita Contadina</h2>
+        <span class="footer-subtitle">
+          RISTORANTE ITALIANO · TORONTO
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">ESPLORA</span>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html">Il Menù</a>
+        <a href="events.html">Eventi & Catering</a>
+        <a href="news.html">Novità</a>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">VISITACI</span>
+        <a href="reservations.html">Prenotazioni</a>
+        <a href="contact.html">Contatti</a>
+      </div>
+
+    </div>
+
+    <div class="footer-lower">
+      <span>© 2026 VITA CONTADINA</span>
+      <span>UN'ESPERIENZA ITALIANA</span>
+      <a href="#top">TORNA SU ↑</a>
+    </div>
+
+  </footer>
+
+
+  <!-- MOBILE NAVIGATION AND EMAIL DRAFT -->
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation" : "Close navigation"
+      );
+
+      mainNav.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        mainNav.classList.remove("is-open");
+      });
+    });
+
+    const contactForm = document.querySelector("#contact-form");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      const name = document.querySelector("#contact-name").value.trim();
+      const email = document.querySelector("#contact-email").value.trim();
+      const subject = document.querySelector("#contact-subject").value;
+      const message = document.querySelector("#contact-message").value.trim();
+
+      const emailBody =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message;
+
+      const mailtoLink =
+        "mailto:hello@vitacontadina.ca" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(emailBody);
+
+      window.location.href = mailtoLink;
+    });
+  </script>
+
+</body>
+</html>

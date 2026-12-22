@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Reserve your table at Vita Contadina, an Italian restaurant in Toronto.">
+
+  <title>Prenotazioni | Vita Contadina</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reservations.css">
+</head>
+
+<body id="top">
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="brand" href="index.html" aria-label="Vita Contadina home">
+        <span class="brand-name">Vita Contadina</span>
+        <span class="brand-caption">RISTORANTE ITALIANO</span>
+      </a>
+
+      <button class="menu-toggle" type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html">Il Menù</a>
+        <a href="events.html">Eventi</a>
+        <a href="news.html">Novità</a>
+        <a href="contact.html">Contatti</a>
+        <a href="reservations.html" class="nav-reserve" aria-current="page">
+          Prenota un Tavolo <span>↗</span>
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- RESERVATIONS HERO -->
+
+    <section class="reservation-hero" aria-labelledby="reservation-title">
+
+      <div class="reservation-hero-image"></div>
+      <div class="reservation-hero-overlay"></div>
+
+      <div class="reservation-hero-inner">
+
+        <span class="reservation-hero-eyebrow">
+          VITA CONTADINA · RISTORANTE ITALIANO
+        </span>
+
+        <span class="reservation-hero-script">
+          Vi aspettiamo
+        </span>
+
+        <h1 id="reservation-title">
+          Prenotazioni.
+        </h1>
+
+        <div class="reservation-hero-rule"></div>
+
+        <p>Book Your Table at Vita Contadina</p>
+
+      </div>
+
+      <div class="reservation-hero-bottom">
+        <span>IL PIACERE DELLA BUONA TAVOLA</span>
+        <span>TORONTO</span>
+      </div>
+
+    </section>
+
+
+    <!-- RESERVATION INFORMATION -->
+
+    <section class="reservation-main">
+
+      <div class="reservation-introduction">
+
+        <span class="section-label">
+          PRENOTA IL TUO TAVOLO
+        </span>
+
+        <h2>
+          Un posto<br>
+          <em>a tavola.</em>
+        </h2>
+
+        <span class="reservation-ornament" aria-hidden="true">
+          ✳
+        </span>
+
+        <p>
+          We welcome walk-ins, but our cozy space fills
+          quickly — especially on weekends!
+          Reserve your spot to ensure a relaxed
+          and memorable dining experience.
+        </p>
+
+        <a href="contact.html" class="reservation-button">
+          Enquire About a Table
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <span class="reservation-note">
+          Reservations are subject to confirmation.
+        </span>
+
+      </div>
+
+      <div class="reservation-photo">
+        <img
+          src="images/reservations-table.webp"
+          alt="An intimate Italian restaurant table prepared for dinner"
+          loading="lazy"
+        >
+      </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+
+    <section class="reservation-closing">
+
+      <span class="reservation-closing-script">
+        A presto,
+      </span>
+
+      <h2>Vita Contadina</h2>
+
+      <span class="reservation-closing-caption">
+        RISTORANTE ITALIANO · TORONTO
+      </span>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+
+    <div class="footer-upper">
+
+      <div class="footer-identity">
+        <span class="footer-script">Con amore,</span>
+        <h2>Vita Contadina</h2>
+        <span class="footer-subtitle">
+          RISTORANTE ITALIANO · TORONTO
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">ESPLORA</span>
+        <a href="about.html">La Storia</a>
+        <a href="menu.html">Il Menù</a>
+        <a href="events.html">Eventi & Catering</a>
+        <a href="news.html">Novità</a>
+      </div>
+
+      <div class="footer-links">
+        <span class="footer-heading">VISITACI</span>
+        <a href="reservations.html">Prenotazioni</a>
+        <a href="contact.html">Contatti</a>
+      </div>
+
+    </div>
+
+    <div class="footer-lower">
+      <span>© 2026 VITA CONTADINA</span>
+      <span>UN'ESPERIENZA ITALIANA</span>
+      <a href="#top">TORNA SU ↑</a>
+    </div>
+
+  </footer>
+
+
+  <!-- MOBILE NAVIGATION -->
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Open navigation" : "Close navigation"
+      );
+
+      mainNav.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+        mainNav.classList.remove("is-open");
+      });
+    });
+  </script>
+
+</body>
+</html>

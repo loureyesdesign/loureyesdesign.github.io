@@ -1,0 +1,794 @@
+
+/* ==========================================
+   VITA CONTADINA — RESERVATIONS
+   ========================================== */
+
+:root {
+  --wine: #581f2a;
+  --wine-dark: #37171e;
+  --cream: #f5f0e8;
+  --parchment: #eae0d3;
+  --brown: #322723;
+  --gold: #c4a477;
+
+  --display: "Italiana", Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+  --script: "Italianno", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, figure {
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.section-label {
+  color: var(--wine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid #ded3c6;
+}
+
+.header-inner {
+  min-height: 100px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--wine);
+}
+
+.brand-name {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.brand-caption {
+  margin-top: 7px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.33em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(15px, 2vw, 34px);
+}
+
+.main-nav > a {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.main-nav > a:hover,
+.main-nav > a[aria-current="page"]:not(.nav-reserve) {
+  color: var(--wine);
+}
+
+.main-nav .nav-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 15px 19px;
+  background: var(--wine);
+  color: var(--cream);
+  transition: background 0.25s ease;
+}
+
+.main-nav .nav-reserve:hover {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.reservation-hero {
+  position: relative;
+  min-height: 660px;
+  height: 78svh;
+  max-height: 850px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.reservation-hero-image,
+.reservation-hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.reservation-hero-image {
+  background:
+    url("../images/reservations-hero.webp")
+    center / cover no-repeat;
+}
+
+.reservation-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(31, 15, 17, 0.86),
+    rgba(31, 15, 17, 0.54) 50%,
+    rgba(31, 15, 17, 0.25)
+  );
+}
+
+.reservation-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 55px 9%;
+}
+
+.reservation-hero-eyebrow {
+  display: block;
+  margin-bottom: 30px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.reservation-hero-script {
+  display: block;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: clamp(60px, 6vw, 100px);
+  line-height: 0.9;
+}
+
+.reservation-hero h1 {
+  margin: 25px 0 35px;
+  font-family: var(--display);
+  font-size: clamp(80px, 10vw, 160px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.reservation-hero-rule {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.reservation-hero-inner > p {
+  margin: 22px 0 0;
+  font-family: var(--display);
+  font-size: clamp(23px, 2.5vw, 33px);
+}
+
+.reservation-hero-bottom {
+  position: absolute;
+  z-index: 1;
+  right: 5%;
+  bottom: 30px;
+  left: 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 10px;
+  letter-spacing: 0.17em;
+}
+
+/* ==========================================
+   RESERVATION DETAILS
+   ========================================== */
+
+.reservation-main {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 9%;
+  align-items: center;
+  padding: 120px 8%;
+  background: var(--cream);
+}
+
+.reservation-introduction {
+  max-width: 620px;
+}
+
+.reservation-introduction h2 {
+  margin: 30px 0 30px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(70px, 7vw, 125px);
+  font-weight: 400;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+}
+
+.reservation-introduction h2 em {
+  font-weight: 400;
+}
+
+.reservation-ornament {
+  display: block;
+  margin-bottom: 30px;
+  color: var(--gold);
+  font-size: 29px;
+}
+
+.reservation-introduction > p {
+  max-width: 500px;
+  margin: 0 0 36px;
+  font-size: 17px;
+  line-height: 1.95;
+  color: #51463d;
+}
+
+.reservation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 19px 25px;
+  background: var(--wine);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.reservation-button:hover {
+  background: var(--wine-dark);
+}
+
+.reservation-note {
+  display: block;
+  margin-top: 19px;
+  color: #776a60;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.reservation-photo {
+  height: 620px;
+  overflow: hidden;
+  background: #655146;
+}
+
+.reservation-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================
+   CLOSING SIGNATURE
+   ========================================== */
+
+.reservation-closing {
+  padding: 75px 6% 90px;
+  background: var(--parchment);
+  text-align: center;
+}
+
+.reservation-closing-script {
+  display: block;
+  color: var(--wine);
+  font-family: var(--script);
+  font-size: 65px;
+  line-height: 0.9;
+}
+
+.reservation-closing h2 {
+  margin: 20px 0 15px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(55px, 6vw, 90px);
+  font-weight: 400;
+}
+
+.reservation-closing-caption {
+  color: #79624c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.site-footer {
+  padding: 85px 6% 25px;
+  background: var(--wine-dark);
+  color: var(--cream);
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.footer-upper {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 0.7fr;
+  gap: 60px;
+  padding-bottom: 110px;
+}
+
+.footer-script {
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 55px;
+}
+
+.footer-identity h2 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(45px, 5vw, 85px);
+  font-weight: 400;
+}
+
+.footer-subtitle,
+.footer-heading {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.footer-heading {
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-lower {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  color: #c6b5a7;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.footer-lower a:hover {
+  color: var(--gold);
+}
+
+
+
+/* ==========================================
+   RESPONSIVE — TABLET
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+  /* HEADER */
+
+  .header-inner {
+    gap: 25px;
+  }
+
+  .brand-name {
+    font-size: 28px;
+  }
+
+  .main-nav {
+    gap: 15px;
+  }
+
+  .main-nav > a {
+    font-size: 10px;
+  }
+
+  /* RESERVATION DETAILS */
+
+  .reservation-main {
+    padding: 95px 6%;
+    gap: 6%;
+  }
+
+  .reservation-introduction h2 {
+    font-size: clamp(65px, 7vw, 100px);
+  }
+
+  .reservation-photo {
+    height: 520px;
+  }
+
+  /* CLOSING */
+
+  .reservation-closing {
+    padding: 70px 6% 80px;
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE — MOBILE
+   ========================================== */
+
+@media (max-width: 767px) {
+
+  /* HEADER */
+
+  .header-inner {
+    min-height: 80px;
+    padding: 16px 6%;
+  }
+
+  .brand-name {
+    font-size: 27px;
+  }
+
+  .brand-caption {
+    font-size: 7px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 35px;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-end;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--wine);
+  }
+
+  .menu-toggle span:nth-child(2) {
+    width: 20px;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 22px 6% 35px;
+    background: var(--cream);
+    border-top: 1px solid #ded3c6;
+    box-shadow: 0 18px 28px rgba(0,0,0,0.08);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .main-nav > a {
+    padding: 14px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #ded3c6;
+  }
+
+  .main-nav .nav-reserve {
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 17px;
+    border: 0;
+  }
+
+  /* HERO */
+
+  .reservation-hero {
+    min-height: 560px;
+    height: 75svh;
+    max-height: 750px;
+  }
+
+  .reservation-hero-inner {
+    padding: 45px 6%;
+  }
+
+  .reservation-hero-eyebrow {
+    margin-bottom: 25px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .reservation-hero-script {
+    font-size: clamp(55px, 10vw, 70px);
+  }
+
+  .reservation-hero h1 {
+    margin: 22px 0 30px;
+    font-size: clamp(65px, 11vw, 95px);
+  }
+
+  .reservation-hero-inner > p {
+    font-size: clamp(21px, 4vw, 27px);
+  }
+
+  .reservation-hero-bottom {
+    right: 6%;
+    left: 6%;
+    bottom: 25px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  /* RESERVATION DETAILS */
+
+  .reservation-main {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 85px 6%;
+  }
+
+  .reservation-introduction h2 {
+    margin: 25px 0;
+    font-size: clamp(65px, 12vw, 95px);
+  }
+
+  .reservation-introduction > p {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .reservation-button {
+    gap: 30px;
+  }
+
+  .reservation-photo {
+    height: clamp(300px, 85vw, 440px);
+  }
+
+  /* CLOSING */
+
+  .reservation-closing {
+    padding: 75px 6%;
+  }
+
+  .reservation-closing-script {
+    font-size: 58px;
+  }
+
+  .reservation-closing h2 {
+    margin: 18px 0;
+    font-size: clamp(50px, 10vw, 75px);
+  }
+
+  .reservation-closing-caption {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 70px 6% 25px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 25px;
+    padding-bottom: 65px;
+  }
+
+  .footer-identity {
+    grid-column: 1 / -1;
+  }
+
+  .footer-identity h2 {
+    font-size: clamp(48px, 10vw, 65px);
+  }
+
+  .footer-lower {
+    flex-direction: column;
+    gap: 12px;
+    font-size: 9px;
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE — SMALL PHONES
+   ========================================== */
+
+@media (max-width: 420px) {
+
+  /* HERO */
+
+  .reservation-hero {
+    min-height: 520px;
+  }
+
+  .reservation-hero h1 {
+    font-size: 11vw;
+  }
+
+  .reservation-hero-bottom {
+    font-size: 7px;
+  }
+
+  /* RESERVATION DETAILS */
+
+  .reservation-introduction h2 {
+    font-size: 12vw;
+  }
+
+  .reservation-button {
+    width: 100%;
+    gap: 15px;
+    padding: 17px 19px;
+  }
+
+  .reservation-photo {
+    height: 320px;
+  }
+
+  /* CLOSING */
+
+  .reservation-closing-script {
+    font-size: 52px;
+  }
+
+  .reservation-closing h2 {
+    font-size: 11vw;
+  }
+
+  .reservation-closing-caption {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  /* FOOTER */
+
+  .footer-upper {
+    gap: 35px 18px;
+  }
+
+  .footer-identity h2 {
+    font-size: 14vw;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+  }
+}
+
+
+/* ==========================================
+   RESPONSIVE — VERY SMALL PHONES
+   ========================================== */
+
+@media (max-width: 360px) {
+
+  .reservation-hero-inner {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .reservation-hero h1 {
+    font-size: 10.5vw;
+  }
+
+  .reservation-hero-bottom {
+    font-size: 6px;
+  }
+
+  .reservation-main,
+  .reservation-closing {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .reservation-photo {
+    height: 270px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-identity {
+    grid-column: auto;
+  }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,1370 @@
+
+/* ==========================================
+   VITA CONTADINA
+   RISTORANTE ITALIANO
+   ========================================== */
+
+:root {
+  --wine: #581f2a;
+  --wine-dark: #37171e;
+  --cream: #f5f0e8;
+  --parchment: #eae0d3;
+  --brown: #322723;
+  --gold: #c4a477;
+  --muted: #776a60;
+  --white: #fffaf1;
+
+  --display: "Italiana", Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+  --script: "Italianno", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.section-padding {
+  padding: 130px 7%;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.section-label.light {
+  color: var(--gold);
+}
+
+.gold-rule {
+  width: 72px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  padding: 19px 25px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.button-cream {
+  background: var(--cream);
+  color: var(--wine-dark);
+}
+
+.button-cream:hover {
+  background: var(--gold);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 190px;
+  gap: 30px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wine);
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+  transition: gap 0.3s ease;
+}
+
+.text-link:hover {
+  gap: 45px;
+}
+
+.text-link.light-link {
+  color: var(--cream);
+  border-color: var(--gold);
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid #ded3c6;
+}
+
+.header-inner {
+  min-height: 100px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--wine);
+}
+
+.brand-name {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.brand-caption {
+  margin-top: 7px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.33em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(15px, 2vw, 34px);
+}
+
+.main-nav > a {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.main-nav > a:hover,
+.main-nav > a[aria-current="page"] {
+  color: var(--wine);
+}
+
+.main-nav .nav-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 15px 19px;
+  background: var(--wine);
+  color: var(--cream);
+  transition: background 0.25s;
+}
+
+.main-nav .nav-reserve:hover {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.hero {
+  position: relative;
+  min-height: 740px;
+  height: min(900px, calc(100svh - 100px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #281d1b;
+  color: var(--cream);
+}
+
+.hero-photo,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-photo {
+  background: url("../images/hero.webp") center 53% / cover no-repeat;
+  transform: scale(1.015);
+}
+
+.hero-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(22, 12, 12, 0.82) 0%,
+    rgba(27, 15, 15, 0.57) 44%,
+    rgba(27, 15, 15, 0.14) 100%
+  );
+}
+
+.hero-topline,
+.hero-inner,
+.hero-bottomline {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-topline,
+.hero-bottomline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 32px 5%;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.hero-inner {
+  width: 100%;
+  padding: 35px 9%;
+}
+
+.hero-copy {
+  max-width: 950px;
+}
+
+.hero-script {
+  display: block;
+  margin-left: 4px;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: clamp(55px, 6vw, 100px);
+  line-height: 0.9;
+}
+
+.hero-kicker {
+  margin: 17px 0 25px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(90px, 10vw, 175px);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+
+.hero-rule {
+  width: 90px;
+  height: 1px;
+  margin-top: 44px;
+  background: var(--gold);
+}
+
+.hero-tagline {
+  margin: 23px 0 35px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 37px);
+  line-height: 1.25;
+}
+
+.hero-bottomline a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-bottomline a:hover {
+  color: var(--gold);
+}
+
+/* ==========================================
+   WELCOME
+   ========================================== */
+
+.welcome {
+  background: var(--cream);
+}
+
+.welcome-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #d5c9ba;
+}
+
+.fine-ornament {
+  color: var(--wine);
+  font-size: 28px;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 9%;
+  align-items: center;
+  padding-top: 75px;
+}
+
+.welcome-heading h2 {
+  margin-bottom: 40px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(65px, 7vw, 128px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.welcome-heading h2 em {
+  font-weight: 400;
+}
+
+.small-italian {
+  display: block;
+  margin-top: 25px;
+  color: var(--wine);
+  font-family: var(--script);
+  font-size: 43px;
+}
+
+.welcome-text {
+  max-width: 545px;
+  padding-top: 20px;
+}
+
+.welcome-text .lead {
+  margin-bottom: 22px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(27px, 2.8vw, 44px);
+  line-height: 1.3;
+}
+
+.welcome-text p:not(.lead) {
+  margin-bottom: 30px;
+  color: #4e433c;
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* ==========================================
+   CUISINE
+   ========================================== */
+
+.cuisine {
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: 1.06fr 0.94fr;
+  background: var(--wine);
+}
+
+.cuisine-image {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+  background: #53463a;
+}
+
+.cuisine-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.cuisine-image:hover img {
+  transform: scale(1.035);
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: 32px;
+  left: 35px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.cuisine-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 52px 9%;
+  color: var(--cream);
+}
+
+.cuisine-content-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.asterisk {
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.handwritten {
+  display: block;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: clamp(55px, 5vw, 90px);
+  line-height: 0.9;
+}
+
+.cuisine-content h2 {
+  margin: 25px 0 36px;
+  font-family: var(--display);
+  font-size: clamp(70px, 7vw, 125px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.cuisine-content-main > p {
+  max-width: 470px;
+  margin: 33px 0 38px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #e6d8cb;
+}
+
+.cuisine-content-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,0.23);
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+/* ==========================================
+   HOSPITALITY
+   ========================================== */
+
+.hospitality {
+  background: var(--parchment);
+}
+
+.hospitality-intro {
+  max-width: 850px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.hospitality-intro h2 {
+  margin: 25px 0 28px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(80px, 9vw, 155px);
+  font-weight: 400;
+  line-height: 0.94;
+}
+
+.hospitality-intro h2 em {
+  font-weight: 400;
+}
+
+.hospitality-intro > p {
+  max-width: 670px;
+  margin: 0 auto;
+  color: #4e433c;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.hospitality-images {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.hospitality-images figure {
+  margin: 0;
+  overflow: hidden;
+  background: #77685c;
+}
+
+.hospitality-images img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.hospitality-image-main {
+  height: 670px;
+}
+
+.hospitality-image-detail {
+  height: 540px;
+  align-self: center;
+}
+
+.hospitality-seal {
+  position: absolute;
+  left: calc(62.5% - 70px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: var(--display);
+  font-size: 45px;
+}
+
+.seal-line {
+  height: 40px;
+  width: 1px;
+  transform: rotate(23deg);
+  background: var(--gold);
+}
+
+.hospitality-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  color: var(--wine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+/* ==========================================
+   RESERVATION
+   ========================================== */
+
+.reservation {
+  position: relative;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--wine-dark);
+  text-align: center;
+  color: var(--cream);
+}
+
+.reservation-image,
+.reservation-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.reservation-image {
+  background: url("../images/dining.webp") center / cover no-repeat;
+}
+
+.reservation-shade {
+  background: rgba(36, 17, 20, 0.79);
+}
+
+.reservation-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  padding: 90px 24px;
+}
+
+.reservation-decoration {
+  display: block;
+  margin: 26px 0;
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.reservation h2 {
+  margin: 0 0 25px;
+  font-family: var(--display);
+  font-size: clamp(75px, 9vw, 145px);
+  font-weight: 400;
+  line-height: 0.93;
+}
+
+.reservation h2 em {
+  font-weight: 400;
+}
+
+.reservation-inner p {
+  margin-bottom: 35px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.site-footer {
+  padding: 85px 6% 25px;
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.footer-upper {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 0.7fr;
+  gap: 60px;
+  padding-bottom: 110px;
+}
+
+.footer-script {
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 55px;
+}
+
+.footer-identity h2 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(45px, 5vw, 85px);
+  font-weight: 400;
+}
+
+.footer-subtitle,
+.footer-heading {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.footer-heading {
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  transition: color 0.25s;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-lower {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  color: #c6b5a7;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.footer-lower a:hover {
+  color: var(--gold);
+}
+
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+
+/* ------------------------------------------
+   LARGE TABLETS / SMALL LAPTOPS
+   ------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+  .header-inner {
+    gap: 20px;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .brand-name {
+    font-size: 30px;
+  }
+
+  .main-nav {
+    gap: clamp(10px, 1.2vw, 18px);
+  }
+
+  .main-nav > a {
+    font-size: 10px;
+  }
+
+  .main-nav .nav-reserve {
+    gap: 15px;
+    padding: 13px 14px;
+  }
+
+  .section-padding {
+    padding: 110px 6%;
+  }
+
+  .welcome-grid {
+    gap: 6%;
+  }
+
+  .cuisine-content {
+    padding: 45px 7%;
+  }
+
+  .hospitality-image-main {
+    height: 560px;
+  }
+
+  .hospitality-image-detail {
+    height: 450px;
+  }
+
+  .footer-upper {
+    gap: 35px;
+  }
+
+}
+
+
+/* ------------------------------------------
+   TABLETS AND MOBILE NAVIGATION
+   ------------------------------------------ */
+
+@media (max-width: 900px) {
+
+  /* HEADER */
+
+  .header-inner {
+    position: relative;
+    min-height: 85px;
+    padding: 14px 6%;
+  }
+
+  .brand-name {
+    font-size: 30px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    border: 1px solid #d5c9ba;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: var(--wine);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6% 22px;
+    background: var(--cream);
+    border-top: 1px solid #ded3c6;
+    border-bottom: 1px solid #ded3c6;
+    box-shadow: 0 12px 20px rgba(30, 20, 15, 0.08);
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .main-nav > a {
+    padding: 16px 0;
+    border-bottom: 1px solid #e3d9ce;
+    font-size: 12px;
+  }
+
+  .main-nav .nav-reserve {
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 16px 18px;
+    border-bottom: none;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    height: auto;
+    min-height: max(680px, calc(100svh - 85px));
+  }
+
+  .hero-topline,
+  .hero-bottomline {
+    padding: 26px 6%;
+    font-size: 9px;
+  }
+
+  .hero-inner {
+    padding: 55px 8%;
+  }
+
+  .hero h1 {
+    font-size: clamp(85px, 13vw, 135px);
+  }
+
+  .hero-script {
+    font-size: clamp(60px, 9vw, 85px);
+  }
+
+  .hero-kicker {
+    font-size: 9px;
+  }
+
+  .hero-rule {
+    margin-top: 35px;
+  }
+
+
+  /* WELCOME */
+
+  .section-padding {
+    padding: 95px 7%;
+  }
+
+  .welcome-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding-top: 55px;
+  }
+
+  .welcome-heading h2 {
+    font-size: clamp(75px, 12vw, 115px);
+    margin-bottom: 30px;
+  }
+
+  .welcome-text {
+    max-width: 650px;
+    padding-top: 0;
+  }
+
+  .welcome-text .lead {
+    font-size: clamp(30px, 5vw, 42px);
+  }
+
+
+  /* CUISINE */
+
+  .cuisine {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .cuisine-image {
+    min-height: 560px;
+  }
+
+  .cuisine-content {
+    min-height: 620px;
+    padding: 55px 8%;
+  }
+
+  .cuisine-content h2 {
+    font-size: clamp(80px, 12vw, 115px);
+  }
+
+
+  /* HOSPITALITY */
+
+  .hospitality-intro {
+    margin-bottom: 55px;
+  }
+
+  .hospitality-intro h2 {
+    font-size: clamp(85px, 13vw, 130px);
+  }
+
+  .hospitality-images {
+    gap: 18px;
+  }
+
+  .hospitality-image-main {
+    height: 520px;
+  }
+
+  .hospitality-image-detail {
+    height: 420px;
+  }
+
+  .hospitality-seal {
+    width: 115px;
+    height: 115px;
+    left: calc(62.5% - 57px);
+    font-size: 37px;
+  }
+
+
+  /* RESERVATIONS */
+
+  .reservation {
+    min-height: 580px;
+  }
+
+  .reservation h2 {
+    font-size: clamp(80px, 12vw, 120px);
+  }
+
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 70px 6% 25px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 75px;
+  }
+
+  .footer-identity h2 {
+    font-size: clamp(42px, 6vw, 65px);
+  }
+
+}
+
+
+/* ------------------------------------------
+   MOBILE PHONES
+   ------------------------------------------ */
+
+@media (max-width: 600px) {
+
+  /* GENERAL */
+
+  .section-padding {
+    padding: 75px 7%;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.17em;
+  }
+
+  .button {
+    gap: 25px;
+    padding: 17px 20px;
+    font-size: 10px;
+  }
+
+  .text-link {
+    min-width: 175px;
+    gap: 20px;
+    font-size: 11px;
+  }
+
+
+  /* HEADER */
+
+  .header-inner {
+    min-height: 76px;
+    padding: 12px 6%;
+  }
+
+  .brand-name {
+    font-size: 27px;
+  }
+
+  .brand-caption {
+    font-size: 7px;
+    letter-spacing: 0.27em;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    min-height: 680px;
+    min-height: max(680px, calc(100svh - 76px));
+  }
+
+  .hero-photo {
+    background-position: 58% center;
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(22, 12, 12, 0.82) 0%,
+      rgba(27, 15, 15, 0.58) 65%,
+      rgba(27, 15, 15, 0.32) 100%
+    );
+  }
+
+  .hero-topline,
+  .hero-bottomline {
+    padding: 23px 7%;
+    gap: 12px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-inner {
+    padding: 50px 7%;
+  }
+
+  .hero-script {
+    margin-left: 2px;
+    font-size: clamp(55px, 14vw, 75px);
+  }
+
+  .hero-kicker {
+    margin: 18px 0 22px;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  .hero h1 {
+    font-size: clamp(76px, 17vw, 105px);
+    line-height: 0.9;
+  }
+
+  .hero-rule {
+    width: 65px;
+    margin-top: 32px;
+  }
+
+  .hero-tagline {
+    margin: 20px 0 28px;
+    font-size: clamp(23px, 6vw, 30px);
+  }
+
+  .hero-bottomline a {
+    gap: 10px;
+  }
+
+
+  /* WELCOME */
+
+  .welcome-top {
+    padding-bottom: 22px;
+  }
+
+  .fine-ornament {
+    font-size: 23px;
+  }
+
+  .welcome-grid {
+    gap: 38px;
+    padding-top: 45px;
+  }
+
+  .welcome-heading h2 {
+    margin-bottom: 28px;
+    font-size: clamp(65px, 15vw, 90px);
+    line-height: 0.98;
+  }
+
+  .small-italian {
+    margin-top: 20px;
+    font-size: 37px;
+  }
+
+  .welcome-text .lead {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .welcome-text p:not(.lead) {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+
+  /* CUISINE */
+
+  .cuisine-image {
+    min-height: 390px;
+  }
+
+  .photo-caption {
+    bottom: 22px;
+    left: 22px;
+    font-size: 9px;
+  }
+
+  .cuisine-content {
+    min-height: 540px;
+    padding: 40px 7%;
+  }
+
+  .asterisk {
+    font-size: 28px;
+  }
+
+  .handwritten {
+    font-size: 58px;
+  }
+
+  .cuisine-content h2 {
+    margin: 22px 0 30px;
+    font-size: clamp(68px, 15vw, 95px);
+  }
+
+  .cuisine-content-main > p {
+    margin: 27px 0 32px;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .cuisine-content-bottom {
+    gap: 10px;
+    padding-top: 20px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+
+  /* HOSPITALITY */
+
+  .hospitality-intro {
+    margin-bottom: 40px;
+  }
+
+  .hospitality-intro h2 {
+    margin: 22px 0;
+    font-size: clamp(70px, 16vw, 105px);
+  }
+
+  .hospitality-intro > p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .hospitality-images {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .hospitality-image-main {
+    height: 420px;
+  }
+
+  .hospitality-image-detail {
+    height: 300px;
+  }
+
+  .hospitality-seal {
+    top: 420px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 105px;
+    height: 105px;
+    font-size: 34px;
+  }
+
+  .seal-line {
+    height: 32px;
+  }
+
+  .hospitality-footer {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+
+  /* RESERVATIONS */
+
+  .reservation {
+    min-height: 540px;
+  }
+
+  .reservation-inner {
+    padding: 75px 7%;
+  }
+
+  .reservation-decoration {
+    margin: 22px 0;
+    font-size: 28px;
+  }
+
+  .reservation h2 {
+    font-size: clamp(68px, 16vw, 100px);
+  }
+
+  .reservation-inner p {
+    font-size: 13px;
+  }
+
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 60px 7% 22px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 25px;
+    padding-bottom: 55px;
+  }
+
+  .footer-identity {
+    grid-column: 1 / -1;
+  }
+
+  .footer-script {
+    font-size: 45px;
+  }
+
+  .footer-identity h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .footer-subtitle,
+  .footer-heading {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+  }
+
+  .footer-heading {
+    margin-bottom: 8px;
+  }
+
+  .footer-lower {
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 22px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+}
+
+
+/* ------------------------------------------
+   VERY SMALL PHONES
+   ------------------------------------------ */
+
+@media (max-width: 380px) {
+
+  .brand-name {
+    font-size: 24px;
+  }
+
+  .hero h1 {
+    font-size: 72px;
+  }
+
+  .hero-topline,
+  .hero-bottomline {
+    font-size: 7px;
+    letter-spacing: 0.09em;
+  }
+
+  .welcome-heading h2 {
+    font-size: 62px;
+  }
+
+  .cuisine-content h2 {
+    font-size: 65px;
+  }
+
+  .footer-upper {
+    gap: 35px 18px;
+  }
+
+}

@@ -1,0 +1,1235 @@
+
+/* ==========================================
+   VITA CONTADINA
+   ABOUT PAGE — COMPLETE STYLESHEET
+   ========================================== */
+
+
+/* ==========================================
+   01. GLOBAL
+   ========================================== */
+
+:root {
+  --wine: #581f2a;
+  --wine-dark: #37171e;
+  --cream: #f5f0e8;
+  --parchment: #eae0d3;
+  --brown: #322723;
+  --gold: #c4a477;
+  --muted: #776a60;
+  --white: #fffaf1;
+
+  --display: "Italiana", Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+  --script: "Italianno", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.section-label {
+  display: block;
+  color: var(--wine);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+}
+
+.section-label.light {
+  color: var(--gold);
+}
+
+.gold-rule {
+  width: 72px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 190px;
+  gap: 30px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wine);
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 700;
+  transition: gap 0.3s ease;
+}
+
+.text-link:hover {
+  gap: 45px;
+}
+
+
+/* ==========================================
+   02. HEADER
+   ========================================== */
+
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: var(--cream);
+  border-bottom: 1px solid #ded3c6;
+}
+
+.header-inner {
+  min-height: 100px;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--wine);
+}
+
+.brand-name {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.brand-caption {
+  margin-top: 7px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.33em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(15px, 2vw, 34px);
+}
+
+.main-nav > a {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.main-nav > a:hover,
+.main-nav > a[aria-current="page"] {
+  color: var(--wine);
+}
+
+.main-nav .nav-reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 15px 19px;
+  background: var(--wine);
+  color: var(--cream);
+  transition: background 0.25s ease;
+}
+
+.main-nav .nav-reserve:hover {
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* ==========================================
+   03. ABOUT HERO
+   ========================================== */
+
+.about-hero {
+  position: relative;
+  min-height: 660px;
+  height: 78svh;
+  max-height: 850px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.about-hero-image,
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.about-hero-image {
+  background:
+    url("../images/about-hero.webp")
+    center / cover no-repeat;
+}
+
+.about-hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(31, 15, 17, 0.85) 0%,
+    rgba(31, 15, 17, 0.57) 48%,
+    rgba(31, 15, 17, 0.25) 100%
+  );
+}
+
+.about-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 55px 9%;
+}
+
+.about-hero-eyebrow {
+  display: block;
+  margin-bottom: 30px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.about-hero-script {
+  display: block;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: clamp(60px, 6vw, 100px);
+  line-height: 0.9;
+}
+
+.about-hero h1 {
+  margin: 25px 0 35px;
+  font-family: var(--display);
+  font-size: clamp(85px, 11vw, 175px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.about-hero h1 em {
+  font-weight: 400;
+}
+
+.about-hero-rule {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.about-hero-inner > p {
+  margin: 22px 0 0;
+  font-family: var(--display);
+  font-size: 29px;
+}
+
+.about-hero-bottom {
+  position: absolute;
+  z-index: 1;
+  right: 5%;
+  bottom: 30px;
+  left: 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 10px;
+  letter-spacing: 0.17em;
+}
+
+
+/* ==========================================
+   04. THE RESTAURANT STORY
+   ========================================== */
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 9%;
+  padding: 115px 8%;
+  background: var(--cream);
+}
+
+.about-story-content {
+  max-width: 700px;
+}
+
+.about-story h2 {
+  margin: 30px 0 38px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(65px, 6.5vw, 115px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.about-story h2 em {
+  font-weight: 400;
+}
+
+.about-story-content > p {
+  max-width: 560px;
+  margin: 35px 0 0;
+  color: #4e433c;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+.about-story-photo {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  background: #77685b;
+}
+
+.about-story-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-photo-caption {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ==========================================
+   05. THE KITCHEN
+   ========================================== */
+
+.about-craft {
+  padding: 105px 8% 115px;
+  background: var(--parchment);
+}
+
+.about-craft-heading {
+  margin-bottom: 55px;
+  text-align: center;
+}
+
+.about-craft-heading h2 {
+  margin: 25px 0 0;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(65px, 7vw, 120px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.about-craft-heading h2 em {
+  font-weight: 400;
+}
+
+.about-craft-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: stretch;
+  background: var(--cream);
+}
+
+.about-craft-photo {
+  min-height: 570px;
+  overflow: hidden;
+  background: #6c5848;
+}
+
+.about-craft-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-craft-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 12%;
+}
+
+.about-craft-ornament {
+  display: block;
+  margin-bottom: 35px;
+  color: var(--wine);
+  font-size: 40px;
+}
+
+.about-craft-description p {
+  margin: 0 0 42px;
+  color: #4e433c;
+  font-size: 18px;
+  line-height: 1.95;
+}
+
+
+/* ==========================================
+   06. THE DINING ROOM
+   ========================================== */
+
+.about-dining {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 700px;
+  background: var(--wine-dark);
+}
+
+.about-dining-photo {
+  position: relative;
+  min-height: 700px;
+  overflow: hidden;
+  background: #554136;
+}
+
+.about-dining-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-dining-details {
+  display: flex;
+  align-items: center;
+  padding: 90px 12%;
+  color: var(--cream);
+}
+
+.about-dining-inner {
+  max-width: 550px;
+}
+
+.about-dining h2 {
+  margin: 30px 0 40px;
+  font-family: var(--display);
+  font-size: clamp(70px, 7vw, 120px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.about-dining h2 em {
+  font-weight: 400;
+}
+
+.about-dining-inner > p {
+  margin: 35px 0 45px;
+  color: #e6d8cd;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+.about-dining-signature {
+  display: block;
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 65px;
+  line-height: 1;
+}
+
+.about-dining-name {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: 27px;
+}
+
+
+/* ==========================================
+   07. RESERVATION INVITATION
+   ========================================== */
+
+.about-reservation {
+  padding: 115px 7%;
+  background: var(--cream);
+  text-align: center;
+}
+
+.about-reservation-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-reservation h2 {
+  margin: 30px 0 25px;
+  color: var(--wine);
+  font-family: var(--display);
+  font-size: clamp(70px, 8vw, 135px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.about-reservation h2 em {
+  font-weight: 400;
+}
+
+.about-reservation p {
+  margin: 0 0 38px;
+  color: #4e433c;
+  font-size: 16px;
+}
+
+.about-reservation-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 55px;
+  padding: 19px 25px;
+  background: var(--wine);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.about-reservation-button:hover {
+  background: var(--wine-dark);
+}
+
+
+/* ==========================================
+   08. FOOTER
+   ========================================== */
+
+.site-footer {
+  padding: 85px 6% 25px;
+  background: var(--wine-dark);
+  color: var(--cream);
+}
+
+.footer-upper {
+  display: grid;
+  grid-template-columns: 2fr 0.7fr 0.7fr;
+  gap: 60px;
+  padding-bottom: 110px;
+}
+
+.footer-script {
+  color: var(--gold);
+  font-family: var(--script);
+  font-size: 55px;
+}
+
+.footer-identity h2 {
+  margin: 0 0 12px;
+  font-family: var(--display);
+  font-size: clamp(45px, 5vw, 85px);
+  font-weight: 400;
+}
+
+.footer-subtitle,
+.footer-heading {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.footer-heading {
+  margin-bottom: 15px;
+}
+
+.footer-links a {
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-lower {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  color: #c6b5a7;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.footer-lower a:hover {
+  color: var(--gold);
+}
+
+
+
+/* ==========================================
+   13. RESPONSIVE REFINEMENTS
+   ========================================== */
+
+
+/* ------------------------------------------
+   TABLET / SMALL LAPTOP
+   ------------------------------------------ */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+  .header-inner {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .main-nav {
+    gap: 11px;
+  }
+
+  .main-nav .nav-reserve {
+    gap: 14px;
+    padding: 13px 14px;
+  }
+
+  .about-hero {
+    min-height: 600px;
+    height: 75svh;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(90px, 12vw, 135px);
+  }
+
+  .about-story h2 {
+    font-size: clamp(65px, 7vw, 90px);
+  }
+
+  .about-story-photo {
+    height: 480px;
+  }
+
+  .about-craft-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .about-craft-photo {
+    min-height: 460px;
+  }
+
+  .about-dining,
+  .about-dining-photo {
+    min-height: 570px;
+  }
+
+  .about-dining-details {
+    padding: 55px 8%;
+  }
+
+  .about-dining h2 {
+    font-size: clamp(65px, 7vw, 90px);
+  }
+
+  .footer-upper {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+  }
+
+}
+
+
+/* ------------------------------------------
+   TABLET
+   ------------------------------------------ */
+
+@media (max-width: 900px) {
+
+  /* HEADER */
+
+  .header-inner {
+    position: relative;
+    min-height: 85px;
+    padding: 14px 6%;
+  }
+
+  .brand-name {
+    font-size: 30px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    border: 1px solid #d5c9ba;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 100%;
+    height: 1px;
+    background: var(--wine);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6% 22px;
+    background: var(--cream);
+    border-top: 1px solid #ded3c6;
+    border-bottom: 1px solid #ded3c6;
+    box-shadow: 0 12px 20px rgba(30, 20, 15, 0.08);
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .main-nav > a {
+    padding: 16px 0;
+    border-bottom: 1px solid #e3d9ce;
+    font-size: 12px;
+  }
+
+  .main-nav .nav-reserve {
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 16px 18px;
+    border-bottom: none;
+  }
+
+
+  /* HERO */
+
+  .about-hero {
+    height: auto;
+    min-height: 620px;
+    min-height: max(620px, 75svh);
+  }
+
+  .about-hero-inner {
+    padding: 55px 7%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(90px, 13vw, 130px);
+  }
+
+  .about-hero-image {
+    background-position: 58% center;
+  }
+
+
+  /* STORY */
+
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 95px 7%;
+  }
+
+  .about-story-content {
+    max-width: 700px;
+  }
+
+  .about-story h2 {
+    font-size: clamp(75px, 11vw, 105px);
+  }
+
+  .about-story-photo {
+    height: 520px;
+  }
+
+
+  /* KITCHEN */
+
+  .about-craft {
+    padding: 90px 7%;
+  }
+
+  .about-craft-grid {
+    grid-template-columns: 1fr 0.9fr;
+  }
+
+  .about-craft-photo {
+    min-height: 450px;
+  }
+
+  .about-craft-description {
+    padding: 40px 8%;
+  }
+
+  .about-craft-description p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+
+  /* DINING */
+
+  .about-dining,
+  .about-dining-photo {
+    min-height: 550px;
+  }
+
+  .about-dining-details {
+    padding: 55px 8%;
+  }
+
+  .about-dining h2 {
+    font-size: clamp(65px, 9vw, 90px);
+  }
+
+  .about-dining-inner > p {
+    font-size: 15px;
+  }
+
+
+  /* RESERVATION */
+
+  .about-reservation {
+    padding: 95px 7%;
+  }
+
+  .about-reservation h2 {
+    font-size: clamp(75px, 11vw, 110px);
+  }
+
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 70px 6% 25px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 25px;
+    padding-bottom: 75px;
+  }
+
+}
+
+
+/* ------------------------------------------
+   MOBILE PHONES
+   ------------------------------------------ */
+
+@media (max-width: 600px) {
+
+  /* GENERAL */
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.17em;
+  }
+
+  .text-link {
+    min-width: 175px;
+    gap: 20px;
+    font-size: 11px;
+  }
+
+
+  /* HEADER */
+
+  .header-inner {
+    min-height: 76px;
+    padding: 12px 6%;
+  }
+
+  .brand-name {
+    font-size: 27px;
+  }
+
+  .brand-caption {
+    font-size: 7px;
+    letter-spacing: 0.27em;
+  }
+
+
+  /* HERO */
+
+  .about-hero {
+    min-height: 650px;
+    min-height: max(650px, calc(100svh - 76px));
+  }
+
+  .about-hero-image {
+    background-position: 58% center;
+  }
+
+  .about-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(31, 15, 17, 0.85) 0%,
+      rgba(31, 15, 17, 0.65) 65%,
+      rgba(31, 15, 17, 0.35) 100%
+    );
+  }
+
+  .about-hero-inner {
+    padding: 45px 7%;
+  }
+
+  .about-hero-eyebrow {
+    margin-bottom: 27px;
+    font-size: 8px;
+    letter-spacing: 0.13em;
+    line-height: 1.7;
+  }
+
+  .about-hero-script {
+    font-size: clamp(58px, 14vw, 75px);
+  }
+
+  .about-hero h1 {
+    margin: 23px 0 30px;
+    font-size: clamp(75px, 17vw, 100px);
+    line-height: 0.94;
+  }
+
+  .about-hero-inner > p {
+    font-size: 25px;
+  }
+
+  .about-hero-bottom {
+    right: 7%;
+    bottom: 23px;
+    left: 7%;
+    gap: 12px;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+
+
+  /* STORY */
+
+  .about-story {
+    gap: 40px;
+    padding: 75px 7%;
+  }
+
+  .about-story h2 {
+    margin: 25px 0 30px;
+    font-size: clamp(65px, 15vw, 90px);
+  }
+
+  .about-story-content > p {
+    margin-top: 28px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .about-story-photo {
+    height: 420px;
+  }
+
+  .about-photo-caption {
+    bottom: 20px;
+    left: 20px;
+    right: 15px;
+    font-size: 8px;
+    line-height: 1.6;
+  }
+
+
+  /* KITCHEN */
+
+  .about-craft {
+    padding: 75px 7%;
+  }
+
+  .about-craft-heading {
+    margin-bottom: 38px;
+  }
+
+  .about-craft-heading h2 {
+    margin-top: 22px;
+    font-size: clamp(65px, 15vw, 95px);
+  }
+
+  .about-craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-craft-photo {
+    min-height: 380px;
+    height: 380px;
+  }
+
+  .about-craft-description {
+    padding: 42px 7%;
+  }
+
+  .about-craft-ornament {
+    margin-bottom: 25px;
+    font-size: 32px;
+  }
+
+  .about-craft-description p {
+    margin-bottom: 32px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+
+  /* DINING ROOM */
+
+  .about-dining {
+    grid-template-columns: 1fr;
+  }
+
+  .about-dining-photo {
+    min-height: 400px;
+    height: 400px;
+  }
+
+  .about-dining-details {
+    padding: 75px 7%;
+  }
+
+  .about-dining h2 {
+    margin: 25px 0 32px;
+    font-size: clamp(70px, 15vw, 100px);
+  }
+
+  .about-dining-inner > p {
+    margin: 30px 0 35px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .about-dining-signature {
+    font-size: 55px;
+  }
+
+  .about-dining-name {
+    font-size: 24px;
+  }
+
+
+  /* RESERVATION */
+
+  .about-reservation {
+    padding: 80px 7%;
+  }
+
+  .about-reservation h2 {
+    margin: 25px 0 22px;
+    font-size: clamp(65px, 15vw, 100px);
+  }
+
+  .about-reservation p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-reservation-button {
+    gap: 30px;
+    padding: 17px 20px;
+    font-size: 10px;
+  }
+
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 60px 7% 22px;
+  }
+
+  .footer-upper {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 20px;
+    padding-bottom: 55px;
+  }
+
+  .footer-identity {
+    grid-column: 1 / -1;
+  }
+
+  .footer-script {
+    font-size: 45px;
+  }
+
+  .footer-identity h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .footer-subtitle,
+  .footer-heading {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+  }
+
+  .footer-heading {
+    margin-bottom: 8px;
+  }
+
+  .footer-lower {
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+}
+
+
+/* ------------------------------------------
+   VERY SMALL PHONES
+   ------------------------------------------ */
+
+@media (max-width: 380px) {
+
+  .about-hero h1 {
+    font-size: 70px;
+  }
+
+  .about-hero-bottom {
+    font-size: 6px;
+  }
+
+  .about-story h2 {
+    font-size: 60px;
+  }
+
+  .about-story-photo {
+    height: 350px;
+  }
+
+  .about-craft-heading h2 {
+    font-size: 60px;
+  }
+
+  .about-craft-photo {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .about-dining h2 {
+    font-size: 65px;
+  }
+
+  .about-dining-photo {
+    height: 330px;
+    min-height: 330px;
+  }
+
+  .about-reservation h2 {
+    font-size: 60px;
+  }
+
+  .footer-identity h2 {
+    font-size: 42px;
+  }
+
+}
+
+
+/* ------------------------------------------
+   REDUCED MOTION
+   ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+}
