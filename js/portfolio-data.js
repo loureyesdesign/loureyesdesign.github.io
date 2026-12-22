@@ -1124,7 +1124,7 @@ const PROJECTS = [
 
      01. Chapter & Coffee — website
      02. Lumen — uiux
-     03. PLATE — uiux
+     03. Vita Contadina — website
   ======================================================== */
 
 
@@ -1295,6 +1295,43 @@ const PROJECTS = [
     ],
 
     livePreview: null
+  },
+
+  /* VITA CONTADINA */
+
+  {
+    id: "vita-contadina",
+    title: "Vita Contadina",
+    category: "digital",
+    layout: "website",
+    type: "Website / Italian Restaurant Website",
+    year: "2026",
+    featured: false,
+
+    image: "portfolio/digital/vita-contadina/thumbnail.webp",
+
+    description:
+      "Vita Contadina is an Italian restaurant website celebrating traditional recipes, fresh ingredients, and the pleasures of the Italian table. Inspired by the warmth of the Italian countryside, the website combines elegant typography, atmospheric photography, and refined layouts to create an inviting digital experience.",
+
+    images: [
+      {
+        src: "portfolio/digital/vita-contadina/homepage.webp",
+        label: "Homepage",
+        description: "",
+        credits: [
+          {
+            name: "",
+            source: "",
+            url: ""
+          }
+        ]
+      },
+    ],
+
+    livePreview: {
+      enabled: true,
+      url: "portfolio/digital/vita-contadina/index.html"
+    }
   },
 
   /* ========================================================
